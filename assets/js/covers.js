@@ -120,14 +120,6 @@ window.COVERS = {
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
   "source": "https://www.flickr.com/photos/44124348109@N01/3391637194"
  },
- "production-ai-course-notes": {
-  "src": "assets/img/covers/production-ai-course-notes.jpg",
-  "title": "Neural Network : basic scheme",
-  "creator": "fdecomite",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-  "source": "https://www.flickr.com/photos/21649179@N00/3237928173"
- },
  "skin-cancer-cnn": {
   "src": "assets/img/covers/skin-cancer-cnn.jpg",
   "title": "Skin 2",

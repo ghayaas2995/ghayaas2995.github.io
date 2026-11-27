@@ -739,29 +739,7 @@ window.PROJECTS = [
     note: "Code is private and available on request.",
     slots: ["Chart of average daily price by vehicle type in Calgary"]
   },
-  {
-    id: "production-ai-course-notes",
-    title: "Production AI engineering: study notes in public",
-    kind: "personal", org: "Ongoing",
-    domains: ["personal"],
-    tags: ["Generative AI", "Transformers", "Prompt engineering", "Learning"],
-    featured: false,
-    summary: "Structured notes from an advanced production AI engineering course: transformers, tokenization, prompt engineering and onward.",
-    problem: "Keep generative AI fundamentals current alongside production work, and make the learning visible.",
-    built: [
-      "Converts each class transcript into structured study notes covering the concepts, worked examples and open questions."
-    ],
-    results: [],
-    impact: "",
-    stack: ["Markdown"],
-    flow: `flowchart LR
-  A[Class transcript] --> B[Structured notes]
-  B --> C[Public repo]`,
-    talking: "",
-    note: "",
-    repo: "https://github.com/ghayaas2995/production-ai-engineering-course-notes",
-    slots: []
-  },
+
 
   /* ---------------- Earlier projects on GitHub ---------------- */
   {
