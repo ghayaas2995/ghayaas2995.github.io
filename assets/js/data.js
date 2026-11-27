@@ -25,36 +25,36 @@ window.PROFILE = {
 
 window.DOMAINS = {
   environmental: {
-    name: "Environmental and acoustics",
-    color: "#2E7D5B",
-    blurb: "Noise monitoring, soundscapes and air quality: sensor data turned into compliance findings and maps that regulators and municipalities can act on."
+    name: "Environmental and acoustics", short: "Acoustics",
+    color: "#118D57",
+    blurb: "Noise monitoring and soundscapes: sensor data turned into compliance findings and maps that regulators and municipalities can act on."
   },
   energy: {
-    name: "Energy, oil and gas, and engineering",
-    color: "#A65A17",
-    blurb: "Work for oil and gas operators and renewable developers: facility noise compliance, equipment data standards (ISO 14224), regulatory screening and structural engineering."
+    name: "Energy and oil and gas", short: "Energy",
+    color: "#B76E00",
+    blurb: "Work for oil and gas operators and renewable developers: facility noise compliance, ISO 14224 equipment data, regulatory screening and geospatial siting."
   },
   genai: {
-    name: "Generative AI and deep learning",
-    color: "#5146B8",
-    blurb: "LLM pipelines with schema-constrained output, retrieval-augmented search, CNN ensembles and transfer learning, built to be checked by a person rather than trusted blind."
-  },
-  healthcare: {
-    name: "Healthcare",
-    color: "#A8323E",
-    blurb: "Medical imaging, clinical outcome analysis and public-health prediction, with careful handling of small, messy and imbalanced data."
+    name: "Generative AI and deep learning", short: "GenAI and DL",
+    color: "#7635DC",
+    blurb: "LLM pipelines with schema-constrained output, retrieval over regulatory filings, CNN ensembles and computer vision, built so a person can check every result."
   },
   finance: {
-    name: "Finance, BI and analytics",
-    color: "#1D63A0",
-    blurb: "Power BI and SQL reporting, forecasting, valuation and classic ML on business data: from leadership KPI platforms to customer response models."
+    name: "BI and analytics", short: "BI and analytics",
+    color: "#006C9C",
+    blurb: "Power BI reporting across multiple systems, market data platforms and data products that support business decisions."
+  },
+  other: {
+    name: "Other ML projects", short: "Other ML",
+    color: "#0351AB",
+    blurb: "Earlier machine learning and statistics projects across healthcare, finance, sport, people analytics and engineering, each with its code on GitHub."
   }
 };
 
 window.EXPERIENCE = [
   {
     role: "Data Scientist",
-    org: "OpenCycle Technologies Inc. (formerly Patching Associates Acoustical Engineering)",
+    org: "Environmental acoustics and engineering consultancy",
     place: "Calgary, AB",
     period: "Oct 2022 – Jul 2026",
     points: [
@@ -106,14 +106,14 @@ window.SKILLS = [
   { group: "Domain", items: ["Environmental acoustics", "AER Directive 038", "ISO 14224", "Alberta regulatory process (AUC)", "Structural engineering"] }
 ];
 
-/* kind: "production" (paid work at OpenCycle), "personal", "academic" */
+/* kind: "production" (professional work), "personal", "academic" (older projects, listed under Other ML projects) */
 window.PROJECTS = [
-  /* ---------------- OpenCycle production work ---------------- */
+  /* ---------------- Professional work ---------------- */
   {
     id: "noise-event-classifier",
     title: "Noise event classification: from CNN ensemble to Gemini service",
-    kind: "production", org: "OpenCycle Technologies Inc.", period: "",
-    domains: ["environmental", "energy", "genai"],
+    kind: "production", org: "",
+    domains: ["genai", "environmental", "energy"],
     tags: ["Deep learning", "CNN", "Generative AI", "Gemini", "Audio", "Class imbalance", "FastAPI", "Next.js", "Azure"],
     featured: true,
     summary: "Removed hundreds of analyst hours per survey by automatically labelling birds, traffic, wind and people in long noise recordings from oil and gas facilities.",
@@ -148,7 +148,7 @@ window.PROJECTS = [
   {
     id: "auc-rag-assistant",
     title: "Regulatory RAG assistant over 17,000+ AUC filings",
-    kind: "production", org: "OpenCycle Technologies Inc.", period: "",
+    kind: "production", org: "",
     domains: ["genai", "energy", "environmental"],
     tags: ["Generative AI", "RAG", "LangChain", "OpenAI", "Vector search", "Web scraping", "Streamlit"],
     featured: true,
@@ -183,7 +183,7 @@ window.PROJECTS = [
   {
     id: "equipment-records-pipeline",
     title: "ISO 14224 equipment records pipeline for a 15-year survey archive",
-    kind: "production", org: "OpenCycle Technologies Inc.", period: "",
+    kind: "production", org: "",
     domains: ["energy", "genai"],
     tags: ["Data engineering", "ETL", "LLM", "Pydantic", "MongoDB", "Geospatial", "Data quality"],
     featured: true,
@@ -220,7 +220,7 @@ window.PROJECTS = [
   {
     id: "transportation-noise-pipeline",
     title: "Transportation noise monitoring pipeline",
-    kind: "production", org: "OpenCycle Technologies Inc.", period: "",
+    kind: "production", org: "",
     domains: ["environmental"],
     tags: ["Python", "Automation", "Time series", "Regulatory analytics", "Data visualization"],
     featured: true,
@@ -254,7 +254,7 @@ window.PROJECTS = [
   {
     id: "stampede-soundscape",
     title: "Calgary Stampede soundscape monitoring",
-    kind: "production", org: "OpenCycle Technologies Inc.", period: "Jul 2025",
+    kind: "production", org: "",
     domains: ["environmental", "genai"],
     tags: ["Geospatial", "Generative AI", "Audio", "Folium maps", "Data engineering", "Field research"],
     featured: false,
@@ -267,10 +267,10 @@ window.PROJECTS = [
       "Built a self-contained interactive HTML heatmap with per-trip, A- and C-weighted layers and a 5th–95th percentile colour scale."
     ],
     results: [
-      "About 125 hours and 449,606 one-second readings at the downtown station; daily average rose 5.3 dB (70.4 to 75.7 dBA) over July 8 to 13.",
+      "About 125 hours and 449,606 one-second readings at the downtown station; daily average rose 5.3 dB (70.4 to 75.7 dBA) across the festival week.",
       "On one 75-minute roving trip, 225 of 420 segments were flagged as non-background events, including a 317-second live music segment."
     ],
-    impact: "The self-funded pilot led to a paid monitoring engagement the following year.",
+    impact: "The self-funded pilot led to a paid monitoring engagement.",
     stack: ["Python", "pandas", "SQLite", "Folium", "Gemini 2.5 Flash"],
     flow: `flowchart LR
   A[Balcony stations] --> D[1-second level logs]
@@ -287,7 +287,7 @@ window.PROJECTS = [
   {
     id: "pump-station-root-cause",
     title: "Pump station noise complaints: root-cause statistics",
-    kind: "production", org: "OpenCycle Technologies Inc.", period: "2024",
+    kind: "production", org: "",
     domains: ["energy", "environmental"],
     tags: ["Statistics", "Regression", "Hypothesis testing", "ANOVA", "Data engineering", "Stakeholder communication"],
     featured: false,
@@ -322,7 +322,7 @@ window.PROJECTS = [
   {
     id: "sound-power-data-engineering",
     title: "Sound level archive recovery and sound power engine",
-    kind: "production", org: "OpenCycle Technologies Inc.", period: "",
+    kind: "production", org: "",
     domains: ["environmental", "energy"],
     tags: ["Data engineering", "Feature selection", "Physics-based modelling", "TypeScript", "Lasso"],
     featured: false,
@@ -355,7 +355,7 @@ window.PROJECTS = [
   {
     id: "noise-triangulation",
     title: "Noise source triangulation with ordinary field loggers",
-    kind: "production", org: "OpenCycle Technologies Inc.", period: "",
+    kind: "production", org: "",
     domains: ["environmental", "energy"],
     tags: ["Signal processing", "Optimization", "Geospatial", "Audio", "Least squares"],
     featured: false,
@@ -389,7 +389,7 @@ window.PROJECTS = [
   {
     id: "streetlight-traffic-classification",
     title: "Traffic volume API for AER Directive 038 screening",
-    kind: "production", org: "OpenCycle Technologies Inc.", period: "",
+    kind: "production", org: "",
     domains: ["energy", "environmental"],
     tags: ["API integration", "Geospatial", "Regulatory analytics", "QGIS", "GeoJSON"],
     featured: false,
@@ -420,12 +420,12 @@ window.PROJECTS = [
   {
     id: "solar-land-screening",
     title: "Solar farm land screening: soil and LSRS serverless ETL",
-    kind: "production", org: "OpenCycle Technologies Inc.", period: "",
+    kind: "production", org: "",
     domains: ["energy"],
     tags: ["Geospatial", "Azure Functions", "Serverless", "ETL", "MongoDB", "GeoPandas"],
     featured: false,
     summary: "Joined two government land datasets into a per-parcel agricultural suitability verdict with its soil evidence, on a schedule.",
-    problem: "After Alberta paused approvals of large renewables on high-quality farmland in 2023, developers needed a defensible per-parcel answer on land quality. The rating and the soil evidence lived in two government datasets nobody had joined.",
+    problem: "After Alberta paused approvals of large renewables on high-quality farmland, developers needed a defensible per-parcel answer on land quality. The rating and the soil evidence lived in two government datasets nobody had joined.",
     built: [
       "Prototyped the spatial join in Jupyter with a GeoPandas overlay on a small slice to validate the logic.",
       "Re-engineered it as a timer-triggered Azure Function that shortlists candidate soil polygons per parcel with a spatial index and writes each parcel to MongoDB immediately, to fit a consumption-plan memory budget.",
@@ -451,7 +451,7 @@ window.PROJECTS = [
   {
     id: "residence-detection",
     title: "Geospatial base layers and vision-based residence detection",
-    kind: "production", org: "OpenCycle Technologies Inc.", period: "",
+    kind: "production", org: "",
     domains: ["energy", "environmental", "genai"],
     tags: ["Computer vision", "Geospatial", "OpenStreetMap", "Spark", "Data engineering"],
     featured: false,
@@ -482,7 +482,7 @@ window.PROJECTS = [
   {
     id: "leadership-kpi-platform",
     title: "Leadership KPI platform in Power BI with a custom Xero connector",
-    kind: "production", org: "OpenCycle Technologies Inc.", period: "",
+    kind: "production", org: "",
     domains: ["finance"],
     tags: ["Power BI", "DAX", "Power Query", "Databricks", "OAuth2", "ETL", "BI"],
     featured: true,
@@ -519,7 +519,7 @@ window.PROJECTS = [
   {
     id: "crypto-research-platform",
     title: "Crypto market data platform and strategy research",
-    kind: "personal", org: "Personal project", period: "2026",
+    kind: "personal", org: "Personal project",
     domains: ["finance", "genai"],
     tags: ["Data engineering", "PostgreSQL", "MongoDB", "Backtesting", "FinBERT", "LLM", "Time series", "Research integrity"],
     featured: true,
@@ -549,7 +549,7 @@ window.PROJECTS = [
   {
     id: "turo-market-scraper",
     title: "Turo car-sharing market scraper",
-    kind: "personal", org: "Personal project", period: "2026",
+    kind: "personal", org: "Personal project",
     domains: ["finance"],
     tags: ["Web scraping", "Data engineering", "Market analytics", "Power BI"],
     featured: false,
@@ -580,7 +580,7 @@ window.PROJECTS = [
   {
     id: "production-ai-course-notes",
     title: "Production AI engineering: study notes in public",
-    kind: "personal", org: "Ongoing", period: "2026",
+    kind: "personal", org: "Ongoing",
     domains: ["genai"],
     tags: ["Generative AI", "Transformers", "Prompt engineering", "Learning"],
     featured: false,
@@ -605,19 +605,19 @@ window.PROJECTS = [
   {
     id: "skin-cancer-cnn",
     title: "Skin cancer classification with deep CNNs",
-    kind: "academic", org: "Langara College capstone (team of 3)", period: "2022",
-    domains: ["healthcare", "genai"],
+    kind: "academic", org: "Langara College capstone (team of 3)",
+    domains: ["other"], area: "Healthcare",
     tags: ["Deep learning", "CNN", "Computer vision", "Transfer learning", "Xception", "Image preprocessing", "Ensembles"],
     featured: true,
     summary: "Classified dermatoscopic images into 7 and 8 skin lesion categories with a 10-model CNN ensemble and Xception transfer learning.",
-    problem: "Classify skin lesion images from the ISIC 2018 (10,015 images, 7 classes) and ISIC 2019 (8 classes) datasets into their diagnostic categories.",
+    problem: "Classify dermatoscopic skin lesion images from two ISIC challenge datasets (one with 10,015 images in 7 classes, one with 8 classes) into their diagnostic categories.",
     built: [
       "Preprocessing: augmentation, resizing, normalization, cropping and hair removal with the DullRazor algorithm.",
       "Ensemble of 10 base CNNs adapted from a published architecture, which improved accuracy by about 15% over a single base model.",
-      "Transfer learning with Xception on ISIC 2019."
+      "Transfer learning with Xception on the 8-class dataset."
     ],
     results: [
-      "96% validation accuracy on the 7-class ISIC 2018 task with the ensemble."
+      "96% validation accuracy on the 7-class task with the ensemble."
     ],
     impact: "",
     stack: ["Python", "TensorFlow/Keras", "OpenCV", "Xception"],
@@ -635,8 +635,8 @@ window.PROJECTS = [
   {
     id: "acute-pancreatitis-pex",
     title: "Plasma exchange versus standard care in acute pancreatitis",
-    kind: "academic", org: "Langara College", period: "2021 – 2022",
-    domains: ["healthcare"],
+    kind: "academic", org: "Langara College",
+    domains: ["other"], area: "Healthcare",
     tags: ["Statistics", "R", "Missing data", "MICE", "Regression", "LDA", "KNN"],
     featured: false,
     summary: "Compared plasma exchange therapy with ministry guidelines using 165 Vietnamese patient records with 195 variables and heavy missingness.",
@@ -663,8 +663,8 @@ window.PROJECTS = [
   {
     id: "flu-vaccine-prediction",
     title: "Predicting H1N1 and seasonal flu vaccine uptake",
-    kind: "academic", org: "DrivenData competition", period: "2021",
-    domains: ["healthcare"],
+    kind: "academic", org: "DrivenData competition",
+    domains: ["other"], area: "Healthcare",
     tags: ["Classification", "SMOTE", "Feature selection", "Hyperparameter tuning", "Public health"],
     featured: false,
     summary: "Predicted whether people received H1N1 and seasonal flu vaccines from their background, opinions and health behaviours.",
@@ -688,8 +688,8 @@ window.PROJECTS = [
   {
     id: "covid-indonesia-powerbi",
     title: "COVID-19 trends in Indonesia: Power BI dashboard",
-    kind: "academic", org: "Langara College", period: "2022",
-    domains: ["healthcare", "finance"],
+    kind: "academic", org: "Langara College",
+    domains: ["other"], area: "Healthcare and BI",
     tags: ["Power BI", "Dashboards", "Public health", "Data visualization"],
     featured: false,
     summary: "Province-level COVID-19 dashboard (21,760 observations, 38 variables) with recommendations for health policy makers.",
@@ -714,8 +714,8 @@ window.PROJECTS = [
   {
     id: "vietnam-air-pollution-sas",
     title: "Air pollution in Ho Chi Minh City with SAS",
-    kind: "academic", org: "Langara College (group project)", period: "2021 – 2022",
-    domains: ["environmental", "healthcare"],
+    kind: "academic", org: "Langara College (group project)",
+    domains: ["other"], area: "Environmental",
     tags: ["SAS", "SQL", "Statistics", "Air quality", "Data quality"],
     featured: false,
     summary: "PM2.5 trends before and after the COVID-19 lockdown, with a reconstructed air quality index and wellbeing recommendations for residents.",
@@ -742,8 +742,8 @@ window.PROJECTS = [
   {
     id: "itsm-forecasting",
     title: "IT service management: ticket forecasting and classification",
-    kind: "academic", org: "Project on a company ticket dataset", period: "2021 – 2022",
-    domains: ["finance"],
+    kind: "academic", org: "Project on a company ticket dataset",
+    domains: ["other"], area: "Time series",
     tags: ["Time series", "ARIMA", "Classification", "SMOTE", "SQL", "Feature engineering"],
     featured: false,
     summary: "Four ML problems on 46,000+ IT incident tickets: forecast volume, flag high-priority tickets, auto-tag tickets and predict change requests.",
@@ -772,14 +772,14 @@ window.PROJECTS = [
   {
     id: "hotel-revenue-sql-powerbi",
     title: "Hotel revenue analysis with SQL and Power BI",
-    kind: "academic", org: "Self-directed", period: "2022",
-    domains: ["finance"],
+    kind: "academic", org: "Self-directed",
+    domains: ["other"], area: "BI and SQL",
     tags: ["SQL", "Power BI", "Dashboards", "Revenue analytics"],
     featured: false,
     summary: "Answered three business questions on hotel revenue growth, parking demand and seasonality in average daily rate.",
     problem: "Is revenue growing year on year for both hotel types, does the hotel need more parking, and how does the average daily rate move with the season?",
     built: [
-      "Combined the 2018–2020 booking tables in SQL and derived a revenue column from average daily rate and nights stayed.",
+      "Combined the yearly booking tables in SQL and derived a revenue column from average daily rate and nights stayed.",
       "Built a Power BI dashboard on revenue, ADR, parking and seasonality."
     ],
     results: [
@@ -798,11 +798,11 @@ window.PROJECTS = [
   {
     id: "apsc-employee-census",
     title: "Australian Public Service employee census: statistical analysis",
-    kind: "academic", org: "Langara College", period: "2021 – 2022",
-    domains: ["finance"],
+    kind: "academic", org: "Langara College",
+    domains: ["other"], area: "Statistics",
     tags: ["Statistics", "Non-parametric tests", "Factor analysis", "Survey analytics", "People analytics"],
     featured: false,
-    summary: "Compared 2014 and 2020 census responses and identified the leadership style linked to employees who strive for innovation.",
+    summary: "Compared two census years and identified the leadership style linked to employees who strive for innovation.",
     problem: "What drives employee satisfaction, pressure and wellbeing across the Australian Public Service, and which leadership styles support creativity?",
     built: [
       "Mann-Whitney, Kruskal-Wallis, ANOVA and post-hoc tests on Likert-scale responses by gender, agency size and other factors.",
@@ -814,7 +814,7 @@ window.PROJECTS = [
     impact: "",
     stack: ["Python", "R"],
     flow: `flowchart LR
-  A[Census 2014 and 2020] --> B[Sampling + cleaning]
+  A[Two census years] --> B[Sampling + cleaning]
   B --> C[Non-parametric tests]
   B --> D[Factor + correspondence analysis]
   C --> E[Group differences]
@@ -825,8 +825,8 @@ window.PROJECTS = [
   {
     id: "world-bank-clustering",
     title: "Clustering countries on World Bank economic data",
-    kind: "academic", org: "Langara College", period: "2021 – 2022",
-    domains: ["finance"],
+    kind: "academic", org: "Langara College",
+    domains: ["other"], area: "Clustering",
     tags: ["Clustering", "Unsupervised learning", "R", "K-means", "Hierarchical clustering"],
     featured: false,
     summary: "Grouped countries to support World Bank decisions, comparing PAM, k-means and hierarchical clustering on silhouette and Calinski-Harabasz scores.",
@@ -854,8 +854,8 @@ window.PROJECTS = [
   {
     id: "stock-dcf-valuation",
     title: "Fundamental analysis of stocks with a DCF model",
-    kind: "academic", org: "Self-directed", period: "2021 – 2022",
-    domains: ["finance"],
+    kind: "academic", org: "Self-directed",
+    domains: ["other"], area: "Finance",
     tags: ["Finance", "DCF", "WACC", "Technical indicators", "APIs"],
     featured: false,
     summary: "A dynamic discounted cash flow model that forecasts five years of statements and signals buy or sell against the current price.",
@@ -879,8 +879,8 @@ window.PROJECTS = [
   {
     id: "bank-marketing-classification",
     title: "Term deposit prediction for a Portuguese bank",
-    kind: "academic", org: "Self-directed", period: "2021 – 2022",
-    domains: ["finance"],
+    kind: "academic", org: "Self-directed",
+    domains: ["other"], area: "Classification",
     tags: ["Classification", "Pipelines", "Model comparison", "Marketing analytics"],
     featured: false,
     summary: "Predicted which customers subscribe to a term deposit after a phone campaign, comparing several classifiers in one pipeline.",
@@ -903,8 +903,8 @@ window.PROJECTS = [
   {
     id: "house-price-regression",
     title: "House price prediction with regularized regression and XGBoost",
-    kind: "academic", org: "Kaggle dataset", period: "2021 – 2022",
-    domains: ["finance"],
+    kind: "academic", org: "Kaggle dataset",
+    domains: ["other"], area: "Regression",
     tags: ["Regression", "XGBoost", "Lasso", "Feature selection", "Hyperparameter tuning"],
     featured: false,
     summary: "Predicted Ames house sale prices; Lasso-based feature selection and a tuned XGBoost regressor reached R² of 0.89.",
@@ -927,22 +927,22 @@ window.PROJECTS = [
   {
     id: "ipl-score-prediction",
     title: "IPL first-innings score prediction",
-    kind: "academic", org: "Kaggle dataset", period: "2021 – 2022",
-    domains: ["finance"],
+    kind: "academic", org: "Kaggle dataset",
+    domains: ["other"], area: "Regression",
     tags: ["Regression", "Ridge", "Time-based split", "Sports analytics"],
     featured: false,
     summary: "Ridge regression on 76,000 ball-by-ball records, with a time-based split to avoid leakage; MAE of about 12 runs.",
     problem: "Predict a team's first-innings total from the state of the match.",
     built: [
       "Removed redundant identifiers and retired teams, one-hot encoded teams.",
-      "Trained on 2016 and tested on 2017 rather than a random split; tuned alpha with GridSearchCV."
+      "Trained on one season and tested on the next rather than a random split; tuned alpha with GridSearchCV."
     ],
     results: ["MAE 12.1 runs, RMSE 15.8 runs on the held-out season."],
     impact: "",
     stack: ["Python", "scikit-learn"],
     flow: `flowchart LR
   A[Ball-by-ball data] --> B[Drop ids + encode]
-  B --> C[Train 2016, test 2017]
+  B --> C[Train one season, test the next]
   C --> D[Ridge + grid search]
   D --> E[MAE 12.1 runs]`,
     repo: "https://github.com/ghayaas2995/IPL-cricket-score-prediction",
@@ -951,14 +951,14 @@ window.PROJECTS = [
   {
     id: "movie-recommender",
     title: "Content-based movie recommender with review sentiment",
-    kind: "academic", org: "Self-directed", period: "2021 – 2022",
-    domains: ["finance", "genai"],
+    kind: "academic", org: "Self-directed",
+    domains: ["other"], area: "NLP and recommenders",
     tags: ["Recommender systems", "NLP", "Sentiment analysis", "Web scraping", "APIs"],
     featured: false,
-    summary: "Recommends movies similar to one a user likes and analyses the sentiment of its reviews, with data scraped up to 2020.",
+    summary: "Recommends movies similar to one a user likes and analyses the sentiment of its reviews, with newer releases scraped from the web.",
     problem: "Recommend similar movies and summarize what reviewers felt about a chosen one.",
     built: [
-      "Combined Kaggle movie data to 2017 with 2018–2020 data scraped from Wikipedia (BeautifulSoup, AutoScraper) and the TMDB API.",
+      "Combined Kaggle movie data with newer releases scraped from Wikipedia (BeautifulSoup, AutoScraper) and the TMDB API.",
       "Text cleaning pipelines for title, genre, runtime, rating and poster; content-based similarity and a review sentiment model."
     ],
     results: [],
@@ -975,8 +975,8 @@ window.PROJECTS = [
   {
     id: "composite-column-buckling",
     title: "Buckling of concrete-filled steel tube columns",
-    kind: "academic", org: "M.Tech thesis", period: "2018",
-    domains: ["energy"],
+    kind: "academic", org: "M.Tech thesis",
+    domains: ["other"], area: "Structural engineering",
     tags: ["Structural engineering", "MATLAB", "Finite element", "Modal analysis"],
     featured: false,
     summary: "Validated the load capacity of self-compacting-concrete-filled steel tube columns in MATLAB and modelled buckling and modal behaviour in Midas Civil.",

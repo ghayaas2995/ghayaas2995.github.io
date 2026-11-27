@@ -11,9 +11,9 @@ All text lives in `assets/js/data.js`:
 | What | Where in data.js |
 |---|---|
 | Name, contact, LinkedIn, resume PDF, headshot, intro video | `PROFILE` |
-| Domain pages (name, colour, description) | `DOMAINS` |
+| Domain sections and menu labels (name, short label, colour, description) | `DOMAINS` |
 | Work history, education, certifications, skills | `EXPERIENCE`, `EDUCATION`, `CERTIFICATIONS`, `SKILLS` |
-| Projects | `PROJECTS` (one object per project; `id` becomes `project.html?id=<id>`) |
+| Projects | `PROJECTS` (one object per project; `id` becomes `project.html?id=<id>`; the first entry in `domains` decides which section shows the card; older projects use `"other"` plus an `area` label) |
 
 Each project has a `flow` field written in [Mermaid](https://mermaid.js.org/syntax/flowchart.html). That is the diagram on the project page. Add screenshots by putting files in `assets/img/projects/` and listing them under `images: [{ src, caption }]`.
 
