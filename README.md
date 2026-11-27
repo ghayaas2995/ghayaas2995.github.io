@@ -11,9 +11,9 @@ All text lives in `assets/js/data.js`:
 | What | Where in data.js |
 |---|---|
 | Name, contact, LinkedIn, resume PDF, headshot, intro video | `PROFILE` |
-| Domain sections and menu labels (name, short label, colour, description) | `DOMAINS` |
-| Work history, education, certifications, skills | `EXPERIENCE`, `EDUCATION`, `CERTIFICATIONS`, `SKILLS` |
-| Projects | `PROJECTS` (one object per project; `id` becomes `project.html?id=<id>`; the first entry in `domains` decides which section shows the card; older projects use `"other"` plus an `area` label) |
+| Project category pages and tab labels (name, short label, colour, description) | `DOMAINS` (each opens as `category.html?c=<key>`) |
+| Work history, education (`wes: true` adds the WES badge), certifications (`url` makes the card clickable), skills | `EXPERIENCE`, `EDUCATION`, `CERTIFICATIONS`, `SKILLS` |
+| Projects | `PROJECTS` (one object per project; `id` becomes `project.html?id=<id>`; `domains` holds the one category the project belongs to; `arch` is the optional production system diagram) |
 
 Each project has a `flow` field written in [Mermaid](https://mermaid.js.org/syntax/flowchart.html). That is the diagram on the project page. Add screenshots by putting files in `assets/img/projects/` and listing them under `images: [{ src, caption }]`.
 
@@ -28,3 +28,7 @@ Upload the avatar video to YouTube as unlisted, then set `PROFILE.introVideo` to
 ## Local preview
 
 From the repo folder run any static server, for example `npx serve .`, and open the printed address.
+
+## Cover photos
+
+Project covers are Creative Commons photos from Flickr (via Openverse), stored in `assets/img/covers/` and credited in `assets/js/covers.js`. Each project page shows the credit under its cover. To use your own image, replace the file with one of the same name, or change `src` in `covers.js` and remove the credit fields.
