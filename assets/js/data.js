@@ -9,52 +9,42 @@
 
 window.PROFILE = {
   name: "Mohamed Ghayaas Anjum",
+  shortName: "Ghayaas",
   credential: "E.I.T. (APEGA)",
   title: "Data Scientist and AI Engineer",
   location: "Calgary, Alberta",
   status: "Canadian permanent resident. Open to Calgary onsite or remote across Canada.",
   email: "ghayaas2995@gmail.com",
   github: "https://github.com/ghayaas2995",
-  linkedin: "www.linkedin.com/in/mohamedghayaas",
+  linkedin: "https://www.linkedin.com/in/mohamedghayaas",
   resumePdf: "", // PLACEHOLDER: add assets/Mohamed_Ghayaas_Anjum_Resume.pdf and put that path here
-  headshot: "https://github.com/ghayaas2995/ghayaas2995.github.io/blob/main/assets/img/profile/headshot.jpg",
+  headshot: "assets/img/profile/headshot.jpg",
   introVideo: "", // PLACEHOLDER: YouTube embed URL for the avatar intro, e.g. https://www.youtube-nocookie.com/embed/VIDEO_ID
   lede: "Six years turning messy real-world data into machine learning and AI systems that hold up in front of regulators, clients and leadership. I work end to end with text, audio and image data, taking each project from concept to production services and the dashboards built on them, evaluating every result before anyone relies on it.",
   years: "6"
 };
 
 window.DOMAINS = {
-  environmental: {
-    name: "Environmental and acoustics", short: "Acoustics",
-    color: "#118D57",
-    blurb: "Noise monitoring and soundscapes: sensor data turned into compliance findings and maps that regulators and municipalities can act on."
-  },
-  energy: {
-    name: "Energy and oil and gas", short: "Energy",
-    color: "#B76E00",
-    blurb: "Work for oil and gas operators and renewable developers: facility noise compliance, ISO 14224 equipment data, regulatory screening and geospatial siting."
-  },
-  genai: {
-    name: "Generative AI and deep learning", short: "GenAI and DL",
-    color: "#7635DC",
-    blurb: "LLM pipelines with schema-constrained output, retrieval over regulatory filings, CNN ensembles and computer vision, built so a person can check every result."
-  },
-  finance: {
-    name: "BI and analytics", short: "BI and analytics",
-    color: "#006C9C",
-    blurb: "Power BI reporting across multiple systems, market data platforms and data products that support business decisions."
-  },
-  other: {
-    name: "Other ML projects", short: "Other ML",
-    color: "#0351AB",
-    blurb: "Earlier machine learning and statistics projects across healthcare, finance, sport, people analytics and engineering, each with its code on GitHub."
-  }
+  genai: { name: "Generative AI and computer vision", short: "Generative AI", color: "#7635DC",
+    blurb: "Production LLM and vision systems: a Gemini audio classification service, retrieval over regulatory filings, and imagery-based residence detection, each built so a person can check every result." },
+  dataeng: { name: "Data engineering and cloud migration", short: "Data Engineering", color: "#B76E00",
+    blurb: "Re-runnable pipelines that turn messy archives and government datasets into canonical, queryable stores, and a resumable cross-tenant SharePoint migration." },
+  databricks: { name: "Azure Databricks and BI", short: "Databricks and BI", color: "#006C9C",
+    blurb: "A leadership KPI platform: Databricks ETL from MongoDB, a custom OAuth2 connector for Xero, and one Power BI model across two legal entities." },
+  stats: { name: "Statistical analysis and process automation", short: "Stats and Automation", color: "#118D57",
+    blurb: "Regression, hypothesis testing and signal processing on sensor data, and the automation that turned analyst days into minutes." },
+  personal: { name: "Personal projects", short: "Personal", color: "#C4285F",
+    blurb: "Projects I built on my own time: a market data platform for strategy research and a scraper that informed a real business decision." },
+  healthcare: { name: "Healthcare", short: "Healthcare", color: "#B71D18",
+    blurb: "Medical imaging, clinical outcome analysis and public health prediction, with careful handling of small, messy and imbalanced data." },
+  other: { name: "Other machine learning", short: "Other ML", color: "#0351AB",
+    blurb: "Machine learning and statistics projects across forecasting, finance, sport, people analytics and recommender systems, each with its code on GitHub." }
 };
 
 window.EXPERIENCE = [
   {
     role: "Data Scientist",
-    org: "Environmental acoustics and engineering consultancy",
+    org: "OpenCycle Technologies Inc.",
     place: "Calgary, AB",
     period: "Oct 2022 – Jul 2026",
     points: [
@@ -86,15 +76,17 @@ window.EXPERIENCE = [
 ];
 
 window.EDUCATION = [
-  { what: "Post-Degree Diploma in Data Analytics (Distinction, Dean's Honour Roll)", where: "Langara College, Vancouver, BC", when: "2022" },
-  { what: "Master of Engineering (M.Tech), Structural Engineering (Distinction)", where: "Visvesvaraya Technological University, India", when: "2018" },
-  { what: "Bachelor of Engineering, Civil Engineering", where: "Visvesvaraya Technological University, India", when: "2016" }
+  { what: "Post-Degree Diploma in Data Analytics", note: "Distinction, Dean's Honour Roll", where: "Langara College", place: "Vancouver, BC", when: "2022", wes: false },
+  { what: "Master of Engineering (M.Tech), Structural Engineering", note: "Distinction", where: "Visvesvaraya Technological University", place: "Karnataka, India", when: "2018", wes: true },
+  { what: "Bachelor of Engineering, Civil Engineering", note: "", where: "Visvesvaraya Technological University", place: "Karnataka, India", when: "2016", wes: true }
 ];
 
+/* Certifications: paste the credential link into "url" to make the card clickable. */
 window.CERTIFICATIONS = [
-  "Engineer in Training (E.I.T.), APEGA",
-  "Microsoft Certified: Azure Data Fundamentals (DP-900)",
-  "Certified Data Scientist (CDS DS2050), IABAC"
+  { title: "Engineer in Training (E.I.T.)", org: "APEGA", mark: "AP", color: "#0351AB", url: "" },
+  { title: "Azure Data Fundamentals (DP-900)", org: "Microsoft", mark: "MS", color: "#078DEE", url: "" },
+  { title: "Certified Data Scientist (CDS DS2050)", org: "IABAC", mark: "IA", color: "#7635DC", url: "" },
+  { title: "Educational Credential Assessment (ECA)", org: "World Education Services (WES)", mark: "WES", color: "#118D57", url: "" }
 ];
 
 window.SKILLS = [
@@ -113,7 +105,7 @@ window.PROJECTS = [
     id: "noise-event-classifier",
     title: "Noise event classification: from CNN ensemble to Gemini service",
     kind: "production", org: "",
-    domains: ["genai", "environmental", "energy"],
+    domains: ["genai"],
     tags: ["Deep learning", "CNN", "Generative AI", "Gemini", "Audio", "Class imbalance", "FastAPI", "Next.js", "Azure"],
     featured: true,
     summary: "Removed hundreds of analyst hours per survey by automatically labelling birds, traffic, wind and people in long noise recordings from oil and gas facilities.",
@@ -141,6 +133,25 @@ window.PROJECTS = [
   F --> G[Schema check, 258 labels]
   G --> H[Analyst review app]
   H --> I[Report engine]`,
+    arch: `flowchart LR
+  subgraph Field[Field survey]
+    M[Sound level meter WAV + level logs]
+  end
+  subgraph App[Analyst web application]
+    UI[Next.js dashboard]
+    API[FastAPI backend, background job per run]
+  end
+  subgraph Azure[Azure]
+    B[(Blob Storage: audio, results, corrections)]
+  end
+  G[Gemini 2.5 Flash API]
+  M --> UI --> API
+  API <--> B
+  API -- chunk + acoustic context --> G
+  G -- schema-validated JSON --> API
+  API --> Q[Stitch, QC, LAeq annotation]
+  Q --> X[Marker CSV export]
+  X --> R[Report engine]`,
     talking: "The value was not the accuracy number. A compliance determination stopped depending on which analyst happened to listen to the recording.",
     note: "Client data and code are confidential. Diagram and figures come from internal technical documentation.",
     slots: ["Screenshot of the analyst review screen with sample data or blurred labels", "Confusion matrix of the 10-model ensemble"]
@@ -149,7 +160,7 @@ window.PROJECTS = [
     id: "auc-rag-assistant",
     title: "Regulatory RAG assistant over 17,000+ AUC filings",
     kind: "production", org: "",
-    domains: ["genai", "energy", "environmental"],
+    domains: ["genai"],
     tags: ["Generative AI", "RAG", "LangChain", "OpenAI", "Vector search", "Web scraping", "Streamlit"],
     featured: true,
     summary: "Made Alberta Utilities Commission noise precedent searchable in plain English, with every answer cited to a proceeding.",
@@ -176,6 +187,24 @@ window.PROJECTS = [
   F --> R
   R --> S[Grounded prompt]
   S --> T[Answer with proceeding citation]`,
+    arch: `flowchart LR
+  subgraph Ingest[Offline ingestion notebook]
+    S[Portal scraper + metadata join] --> L[Authenticated PDF session]
+    L --> T[PyPDF2 text + chunking]
+    T --> E[OpenAI embeddings]
+    E --> K[(processed_pdfs log)]
+  end
+  subgraph Store[Serverless vector store]
+    V[(AstraDB vector table)]
+  end
+  subgraph Query[Streamlit chat app]
+    U[Staff question] --> RET[LangChain retriever]
+    RET --> P[Grounded system prompt]
+    P --> O[OpenAI chat model]
+    O --> A[Answer + proceeding citation]
+  end
+  E --> V
+  V --> RET`,
     talking: "Each rejected architecture has a specific diagnosis. This is a cost and quality decision story, not a tool list.",
     note: "Internal prototype. Source code is private.",
     slots: ["Screenshot of the Streamlit chat with a sample cited answer"]
@@ -184,7 +213,7 @@ window.PROJECTS = [
     id: "equipment-records-pipeline",
     title: "ISO 14224 equipment records pipeline for a 15-year survey archive",
     kind: "production", org: "",
-    domains: ["energy", "genai"],
+    domains: ["dataeng"],
     tags: ["Data engineering", "ETL", "LLM", "Pydantic", "MongoDB", "Geospatial", "Data quality"],
     featured: true,
     summary: "Turned fifteen years of free-text oil and gas field surveys into one canonical, linked record per physical asset.",
@@ -213,6 +242,29 @@ window.PROJECTS = [
   F --> G[Upsert on source record id]
   G --> H[(Canonical asset store)]
   G --> I[Failed-rows log for retry]`,
+    arch: `flowchart LR
+  subgraph Sources[Sources]
+    F[Field survey platform API]
+    X[Excel and CSV archives]
+  end
+  subgraph ETL[Python ETL, one facility per batch]
+    A[Source adapters + Pydantic schema]
+    L[LLM structured output, null if unsure]
+    U[Upsert on source record id]
+    LOG[Resumable files + failed-rows log]
+  end
+  subgraph Azure[Azure]
+    DB[(Cosmos DB Mongo API: test and prod)]
+    BL[(Blob Storage: photos, video, WAV)]
+  end
+  F --> A
+  X --> A
+  A --> L --> U
+  A --> U
+  U --> DB
+  U --> LOG
+  F -- media, upload if absent --> BL
+  DB --> P[Platform analytics and classifiers]`,
     talking: "The point was one canonical record per physical asset, not one per visit. The natural-key upsert is what makes that true.",
     note: "Facility names and client data are confidential.",
     slots: ["Diagram or screenshot of one package's hierarchy (anonymized)"]
@@ -221,7 +273,7 @@ window.PROJECTS = [
     id: "transportation-noise-pipeline",
     title: "Transportation noise monitoring pipeline",
     kind: "production", org: "",
-    domains: ["environmental"],
+    domains: ["stats"],
     tags: ["Python", "Automation", "Time series", "Regulatory analytics", "Data visualization"],
     featured: true,
     summary: "Turned one analyst day of Excel work per monitoring site into a 5-minute parameterized run for road and rail noise programs.",
@@ -247,6 +299,21 @@ window.PROJECTS = [
   E --> F[Leq, L10, peak hour]
   F --> G[Compare with criteria]
   G --> H[Tables and figures per site]`,
+    arch: `flowchart LR
+  subgraph Field[Field]
+    SLM[Type 1 sound level meters] --> EX[Level logs + event markers]
+  end
+  subgraph Analysis[Parameterized notebook]
+    P[Parameter block per site] --> RUN[Isolation, statistics, figures]
+  end
+  subgraph Platform[Company platform]
+    ING[Data ingestion]
+    RPT[Multi-site report generation]
+    QA[Versioning + QA roles]
+  end
+  EX --> P
+  RUN -- logic ported --> ING
+  EX --> ING --> RPT --> QA --> CL[Client deliverable]`,
     talking: "The fix was recognising that event markers describe intervals, not points, and expanding them second by second.",
     note: "Client names withheld.",
     slots: ["A sample day/night level chart from the pipeline (with location removed)"]
@@ -255,7 +322,7 @@ window.PROJECTS = [
     id: "stampede-soundscape",
     title: "Calgary Stampede soundscape monitoring",
     kind: "production", org: "",
-    domains: ["environmental", "genai"],
+    domains: ["stats"],
     tags: ["Geospatial", "Generative AI", "Audio", "Folium maps", "Data engineering", "Field research"],
     featured: false,
     summary: "Mapped festival noise block by block from a bicycle and found concerts in a week of raw audio without anyone listening to it.",
@@ -288,7 +355,7 @@ window.PROJECTS = [
     id: "pump-station-root-cause",
     title: "Pump station noise complaints: root-cause statistics",
     kind: "production", org: "",
-    domains: ["energy", "environmental"],
+    domains: ["stats"],
     tags: ["Statistics", "Regression", "Hypothesis testing", "ANOVA", "Data engineering", "Stakeholder communication"],
     featured: false,
     summary: "Explained 205 resident complaints at a pipeline pump station in central Alberta, and turned the regression into pump scheduling rules.",
@@ -323,7 +390,7 @@ window.PROJECTS = [
     id: "sound-power-data-engineering",
     title: "Sound level archive recovery and sound power engine",
     kind: "production", org: "",
-    domains: ["environmental", "energy"],
+    domains: ["stats"],
     tags: ["Data engineering", "Feature selection", "Physics-based modelling", "TypeScript", "Lasso"],
     featured: false,
     summary: "Recovered 13,863 measurements from a software-locked instrument format and rebuilt the sound pressure to sound power calculation as one typed function.",
@@ -356,7 +423,7 @@ window.PROJECTS = [
     id: "noise-triangulation",
     title: "Noise source triangulation with ordinary field loggers",
     kind: "production", org: "",
-    domains: ["environmental", "energy"],
+    domains: ["stats"],
     tags: ["Signal processing", "Optimization", "Geospatial", "Audio", "Least squares"],
     featured: false,
     summary: "Located where a sound came from using three or more unsynchronized meters placed hundreds of metres apart.",
@@ -390,7 +457,7 @@ window.PROJECTS = [
     id: "streetlight-traffic-classification",
     title: "Traffic volume API for AER Directive 038 screening",
     kind: "production", org: "",
-    domains: ["energy", "environmental"],
+    domains: ["stats"],
     tags: ["API integration", "Geospatial", "Regulatory analytics", "QGIS", "GeoJSON"],
     featured: false,
     summary: "Encoded the Alberta Energy Regulator's 'heavily travelled road' rule into an on-demand traffic data pull for any road segment.",
@@ -421,7 +488,7 @@ window.PROJECTS = [
     id: "solar-land-screening",
     title: "Solar farm land screening: soil and LSRS serverless ETL",
     kind: "production", org: "",
-    domains: ["energy"],
+    domains: ["dataeng"],
     tags: ["Geospatial", "Azure Functions", "Serverless", "ETL", "MongoDB", "GeoPandas"],
     featured: false,
     summary: "Joined two government land datasets into a per-parcel agricultural suitability verdict with its soil evidence, on a schedule.",
@@ -444,6 +511,19 @@ window.PROJECTS = [
   D --> E
   E --> F[Intersect + nest soil horizons]
   F --> G[(MongoDB, 2dsphere)]`,
+    arch: `flowchart LR
+  T[Timer trigger, yearly] --> FN
+  subgraph Azure[Azure]
+    FN[Azure Function App, consumption plan]
+    BL[(Blob Storage: government archives)]
+    DB[(Cosmos DB Mongo API layers, 2dsphere)]
+  end
+  G[Government index pages] --> FN
+  FN -- download --> BL
+  BL -- GDAL vsicurl stream --> GP[GeoPandas per-parcel shortlist + intersect]
+  FN --> GP
+  GP -- one parcel at a time --> DB
+  DB --> APP[Siting and screening tools]`,
     talking: "The shipped version is slower than the textbook overlay on purpose: it fits a serverless memory budget and makes progress incrementally.",
     note: "",
     slots: []
@@ -452,21 +532,21 @@ window.PROJECTS = [
     id: "residence-detection",
     title: "Geospatial base layers and vision-based residence detection",
     kind: "production", org: "",
-    domains: ["energy", "environmental", "genai"],
-    tags: ["Computer vision", "Geospatial", "OpenStreetMap", "Spark", "Data engineering"],
+    domains: ["genai"],
+    tags: ["Computer vision", "Geospatial", "OpenStreetMap", "Azure", "Data engineering"],
     featured: false,
     summary: "Two independent methods, map data and imagery detection, cross-check each other so no nearby residence is missed in a noise assessment.",
     problem: "Almost every assessment starts with an inventory of residences near a facility. A missed one is a missed regulatory receptor. Building that inventory by hand does not scale to hundreds of sites a year.",
     built: [
-      "Bulk OpenStreetMap extraction of buildings, water, mines and aviation features for every Canadian province and several Australian states, chunked and checkpointed so failed runs resume.",
-      "A custom vision model scans imagery around each facility and re-derives the structures present.",
+      "Bulk OpenStreetMap extraction (osmnx over the Overpass API, run in Azure Synapse notebooks) of buildings, water, mines and aviation features for every Canadian province and several Australian states, chunked and checkpointed so failed runs resume.",
+      "A custom-trained Azure Custom Vision model, behind a deployed prediction endpoint, scans imagery around each facility located from the public provincial energy registry and re-derives the structures present.",
       "Any detection the map layer does not already know about becomes a flagged candidate for human review."
     ],
     results: [
       "Reported in company program documentation as deployed and in use in active client assessments."
     ],
     impact: "De-risked the first input to most consulting deliverables by giving a second, independent opinion on residence inventories.",
-    stack: ["Python", "Spark", "OpenStreetMap", "GeoJSON", "MongoDB", "Computer vision"],
+    stack: ["Python", "Azure Synapse", "osmnx", "Azure Custom Vision", "Cosmos DB (Mongo API)", "GeoPandas"],
     flow: `flowchart LR
   A[OpenStreetMap extracts] --> B[Base layer store]
   C[Facility coordinates] --> D[Imagery around site]
@@ -475,15 +555,82 @@ window.PROJECTS = [
   E --> F
   F -- no --> G[Flagged candidate residence]
   F -- yes --> H[Confirmed receptor]`,
+    arch: `flowchart LR
+  subgraph Synapse[Azure Synapse notebooks]
+    O[osmnx / Overpass extraction] --> C[Chunked, resumable pickles]
+    C --> J[Merged GeoJSON layers]
+  end
+  subgraph Data[Platform data store]
+    DB[(Cosmos DB Mongo API, 2dsphere)]
+  end
+  R[Provincial energy registry] --> F[Facility coordinates]
+  F --> I[Imagery around site]
+  I --> CV[Azure Custom Vision endpoint]
+  J --> DB
+  CV --> X{Already in base layer?}
+  DB --> X
+  X -- no --> FL[Flagged candidate for review]
+  X -- yes --> OK[Confirmed receptor]
+  FL --> REP[Assessment reports]
+  OK --> REP`,
     talking: "Two methods with different failure modes: map data is thin in rural areas, imagery detection is not.",
     note: "Vision model metrics are not published here.",
+    slots: []
+  },
+  {
+    id: "sharepoint-migration",
+    title: "Cross-tenant SharePoint migration, Canada to Australia",
+    kind: "production", org: "",
+    domains: ["dataeng"],
+    tags: ["Data migration", "Microsoft Graph", "SharePoint REST", "OAuth2", "Resilience engineering", "Python"],
+    summary: "Built a resumable pipeline to move Australian client sites into a new Microsoft 365 tenant, a scenario no first-party Microsoft tool covers.",
+    problem: "The firm set up a separate Microsoft 365 tenant for its Australian operations to give clients a clean data boundary. SharePoint has no supported way to move site content across tenants, so the Australian sites had to be moved by a custom pipeline.",
+    built: [
+      "Filtered the site inventory to Australia-tagged sites and drove a per-site loop from it, with a status column as the source of truth.",
+      "Created each destination site through Microsoft Graph (Microsoft 365 group, then its SharePoint site) with app-only MSAL tokens per tenant.",
+      "Moved files and folder trees with the SharePoint REST API: recursive download from the Canadian tenant, recursive upload to the Australian one, with a chunked path for large files.",
+      "Made it survivable over days: skip-if-exists on download and upload, exponential backoff with jitter for 429 and 503 throttling, and a separate failure log."
+    ],
+    results: [
+      "37 of 143 Australia-tagged sites migrated at the point captured, about 709.6 GB of the 1,204.6 GB footprint (59%).",
+      "Two failed sites isolated and logged by site code rather than lost."
+    ],
+    impact: "A working, auditable migration path for a scenario Microsoft does not support, with a status trail another person can pick up and verify.",
+    stack: ["Python", "MSAL", "Microsoft Graph", "SharePoint REST", "pandas", "Jupyter"],
+    flow: `flowchart LR
+  A[Site inventory] --> B[Filter Australia sites]
+  B --> C[Create AU site via Graph]
+  C --> D[Download from CA tenant]
+  D --> E[Upload to AU tenant]
+  E --> F{Success?}
+  F -- yes --> G[Mark migrated]
+  F -- no --> H[Failure log, retry later]`,
+    arch: `flowchart LR
+  INV[Site inventory workbook] --> NB[Jupyter orchestrator]
+  subgraph Auth[Identity]
+    MS[MSAL app-only tokens, CA and AU tenants]
+  end
+  subgraph CA[Canadian tenant]
+    SCA[(SharePoint sites)]
+  end
+  subgraph AU[Australian tenant]
+    GR[Microsoft Graph: create group + site]
+    SAU[(New SharePoint sites)]
+  end
+  NB --> MS
+  NB -- REST recursive download --> SCA
+  NB --> GR --> SAU
+  NB -- REST upload, chunked for large files --> SAU
+  NB -- status per site --> INV`,
+    talking: "Say what it does not preserve before anyone asks: permissions, version history and item metadata were not migrated as built.",
+    note: "Snapshot figures from the tracking records. Code is private.",
     slots: []
   },
   {
     id: "leadership-kpi-platform",
     title: "Leadership KPI platform in Power BI with a custom Xero connector",
     kind: "production", org: "",
-    domains: ["finance"],
+    domains: ["databricks"],
     tags: ["Power BI", "DAX", "Power Query", "Databricks", "OAuth2", "ETL", "BI"],
     featured: true,
     summary: "One live view of revenue, work in progress, receivables and budget across a Canadian and an Australian entity, replacing a manual four-system reconciliation.",
@@ -510,6 +657,20 @@ window.PROJECTS = [
   G --> M
   I --> M
   M --> R[KPI report: value, target, trend]`,
+    arch: `flowchart LR
+  subgraph VNet[Azure VNet]
+    M[(MongoDB)] --> J[Databricks scheduled jobs]
+    J --> D[(Delta tables)]
+    D --> W[SQL Warehouse, auto-suspend]
+  end
+  X[Xero CA + AU] --> C[Custom OAuth2 PKCE connector]
+  C --> GW[On-premises data gateway]
+  DV[Dynamics CRM / Dataverse] --> PB
+  SP[SharePoint P&L workbooks] --> PB
+  W --> PB[Power BI semantic model]
+  GW --> PB
+  PB --> S[Power BI Service, workspace roles]
+  S --> L[Leadership report]`,
     talking: "A constraint I could not engineer around: Power BI Service only refreshes an uncertified connector through a gateway, so I ran one to satisfy the policy.",
     note: "Financial figures are confidential and not shown.",
     slots: ["Screenshot of the KPI report with figures masked"]
@@ -520,7 +681,7 @@ window.PROJECTS = [
     id: "crypto-research-platform",
     title: "Crypto market data platform and strategy research",
     kind: "personal", org: "Personal project",
-    domains: ["finance", "genai"],
+    domains: ["personal"],
     tags: ["Data engineering", "PostgreSQL", "MongoDB", "Backtesting", "FinBERT", "LLM", "Time series", "Research integrity"],
     featured: true,
     summary: "Built a 45-table market data platform with walk-forward-safe reads, then tested three families of trading edge and documented why each failed.",
@@ -550,7 +711,7 @@ window.PROJECTS = [
     id: "turo-market-scraper",
     title: "Turo car-sharing market scraper",
     kind: "personal", org: "Personal project",
-    domains: ["finance"],
+    domains: ["personal"],
     tags: ["Web scraping", "Data engineering", "Market analytics", "Power BI"],
     featured: false,
     summary: "Collects every listed car in a city and each car's 365-day price and availability calendar, on a schedule, to study a peer-to-peer rental market.",
@@ -581,7 +742,7 @@ window.PROJECTS = [
     id: "production-ai-course-notes",
     title: "Production AI engineering: study notes in public",
     kind: "personal", org: "Ongoing",
-    domains: ["genai"],
+    domains: ["personal"],
     tags: ["Generative AI", "Transformers", "Prompt engineering", "Learning"],
     featured: false,
     summary: "Structured notes from an advanced production AI engineering course: transformers, tokenization, prompt engineering and onward.",
@@ -606,7 +767,7 @@ window.PROJECTS = [
     id: "skin-cancer-cnn",
     title: "Skin cancer classification with deep CNNs",
     kind: "academic", org: "Langara College capstone (team of 3)",
-    domains: ["other"], area: "Healthcare",
+    domains: ["healthcare"], area: "Medical imaging",
     tags: ["Deep learning", "CNN", "Computer vision", "Transfer learning", "Xception", "Image preprocessing", "Ensembles"],
     featured: true,
     summary: "Classified dermatoscopic images into 7 and 8 skin lesion categories with a 10-model CNN ensemble and Xception transfer learning.",
@@ -636,7 +797,7 @@ window.PROJECTS = [
     id: "acute-pancreatitis-pex",
     title: "Plasma exchange versus standard care in acute pancreatitis",
     kind: "academic", org: "Langara College",
-    domains: ["other"], area: "Healthcare",
+    domains: ["healthcare"], area: "Clinical statistics",
     tags: ["Statistics", "R", "Missing data", "MICE", "Regression", "LDA", "KNN"],
     featured: false,
     summary: "Compared plasma exchange therapy with ministry guidelines using 165 Vietnamese patient records with 195 variables and heavy missingness.",
@@ -664,7 +825,7 @@ window.PROJECTS = [
     id: "flu-vaccine-prediction",
     title: "Predicting H1N1 and seasonal flu vaccine uptake",
     kind: "academic", org: "DrivenData competition",
-    domains: ["other"], area: "Healthcare",
+    domains: ["healthcare"], area: "Public health",
     tags: ["Classification", "SMOTE", "Feature selection", "Hyperparameter tuning", "Public health"],
     featured: false,
     summary: "Predicted whether people received H1N1 and seasonal flu vaccines from their background, opinions and health behaviours.",
@@ -689,7 +850,7 @@ window.PROJECTS = [
     id: "covid-indonesia-powerbi",
     title: "COVID-19 trends in Indonesia: Power BI dashboard",
     kind: "academic", org: "Langara College",
-    domains: ["other"], area: "Healthcare and BI",
+    domains: ["healthcare"], area: "Public health BI",
     tags: ["Power BI", "Dashboards", "Public health", "Data visualization"],
     featured: false,
     summary: "Province-level COVID-19 dashboard (21,760 observations, 38 variables) with recommendations for health policy makers.",
@@ -715,7 +876,7 @@ window.PROJECTS = [
     id: "vietnam-air-pollution-sas",
     title: "Air pollution in Ho Chi Minh City with SAS",
     kind: "academic", org: "Langara College (group project)",
-    domains: ["other"], area: "Environmental",
+    domains: ["healthcare"], area: "Environmental health",
     tags: ["SAS", "SQL", "Statistics", "Air quality", "Data quality"],
     featured: false,
     summary: "PM2.5 trends before and after the COVID-19 lockdown, with a reconstructed air quality index and wellbeing recommendations for residents.",
@@ -970,31 +1131,6 @@ window.PROJECTS = [
   C --> D[Similar movies]
   E[User reviews] --> F[Sentiment model]`,
     repo: "https://github.com/ghayaas2995/Movie-recommendation-system",
-    slots: []
-  },
-  {
-    id: "composite-column-buckling",
-    title: "Buckling of concrete-filled steel tube columns",
-    kind: "academic", org: "M.Tech thesis",
-    domains: ["other"], area: "Structural engineering",
-    tags: ["Structural engineering", "MATLAB", "Finite element", "Modal analysis"],
-    featured: false,
-    summary: "Validated the load capacity of self-compacting-concrete-filled steel tube columns in MATLAB and modelled buckling and modal behaviour in Midas Civil.",
-    problem: "Composite CFST columns are used in offshore structures, storage tank roof supports, seismic zones and bridge piers. How does load capacity vary with concrete grade and slenderness?",
-    built: [
-      "MATLAB programs to validate load capacity for M20, M30 and M40 self-compacting concrete against laboratory results.",
-      "Midas Civil models for natural frequency, period and buckling mode shapes over L/D ratios from 15 to 156."
-    ],
-    results: [],
-    impact: "",
-    stack: ["MATLAB", "Midas Civil"],
-    flow: `flowchart LR
-  A[Lab test data] --> B[MATLAB capacity model]
-  B --> C[Validate by concrete grade]
-  A --> D[Midas Civil FE model]
-  D --> E[Buckling + modal results]`,
-    images: [{ src: "assets/img/projects/buckling-mode-shape.jpg", caption: "Second buckling mode shape of a CFST column in Midas Civil" }],
-    repo: "https://github.com/ghayaas2995/Bucking-analysis-of-composite-columns-in-MATLAB-and-Midas-Civil",
     slots: []
   }
 ];
