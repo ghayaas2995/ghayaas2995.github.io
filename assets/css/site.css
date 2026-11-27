@@ -80,8 +80,11 @@ section { padding: 88px 0; }
     linear-gradient(to bottom, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.97)),
     radial-gradient(circle at 1px 1px, rgba(145, 158, 171, 0.6) 1px, transparent 0) 0 0 / 22px 22px,
     linear-gradient(120deg, #CCF4FE 0%, #FFFFFF 45%, #EFD6FF 100%); }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; align-items: center; }
-.hero h1 { font-size: clamp(3rem, 7vw, 4.75rem); line-height: 1.05; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 64px; align-items: center; }
+.hero h1 { font-size: clamp(2.2rem, 3.6vw, 3rem); line-height: 1.15; }
+.hero h1 .seg { white-space: nowrap; }
+.hero h1 .sep { color: var(--primary); font-weight: 600; }
+.hero .tagline { font-family: var(--font-head); font-weight: 600; font-size: clamp(1.2rem, 2.2vw, 1.5rem); color: var(--text-2); margin: 14px 0 0; }
 .hero h1 .name { color: var(--primary); text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 10px; }
 .hero .role { font-family: var(--font-head); font-weight: 700; font-size: clamp(1.4rem, 2.6vw, 1.9rem); color: var(--text-2); margin: 18px 0 0; }
 .loc { display: inline-flex; align-items: center; gap: 4px; color: var(--text-2); font-size: 0.875rem; margin: 20px 0 8px; }

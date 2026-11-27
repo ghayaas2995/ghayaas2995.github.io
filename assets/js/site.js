@@ -109,8 +109,8 @@
     $("#main").innerHTML = `
       <section class="hero" id="home"><div class="wrap hero-grid">
         <div>
-          <h1><span class="name">${esc(P.shortName || P.name)}</span></h1>
-          <p class="role">${esc(P.title)}</p>
+          <h1>${P.title.split("|").map((t) => `<span class="seg">${esc(t.trim())}</span>`).join('<span class="sep"> | </span>')}</h1>
+          ${P.tagline ? `<p class="tagline">${esc(P.tagline)}</p>` : ""}
           <div class="loc">${I.pin}${esc(P.location)}</div>
           <p class="desc">${esc(P.lede)}</p>
           <div class="socials">${socials()}</div>
