@@ -10,14 +10,14 @@
 window.PROFILE = {
   name: "Mohamed Ghayaas Anjum",
   credential: "E.I.T. (APEGA)",
-  title: "Data Scientist and AI Engineer",
+  title: "Data Scientist | AI Engineer | Building Intelligent, Data-Driven Solutions",
   location: "Calgary, Alberta",
   status: "Canadian permanent resident. Open to Calgary onsite or remote across Canada.",
   email: "ghayaas2995@gmail.com",
   github: "https://github.com/ghayaas2995",
   linkedin: "www.linkedin.com/in/mohamedghayaas",
   resumePdf: "", // PLACEHOLDER: add assets/Mohamed_Ghayaas_Anjum_Resume.pdf and put that path here
-  headshot: "https://github.com/ghayaas2995/ghayaas2995.github.io/blob/main/assets/img/profile/headshot.jpg",
+  headshot: "https://github.com/ghayaas2995/ghayaas2995.github.io/blob/main/assets/img/profile/animated.jpg",
   introVideo: "", // PLACEHOLDER: YouTube embed URL for the avatar intro, e.g. https://www.youtube-nocookie.com/embed/VIDEO_ID
   lede: "Six years turning messy real-world data into machine learning and AI systems that hold up in front of regulators, clients and leadership. I work end to end with text, audio and image data, taking each project from concept to production services and the dashboards built on them, evaluating every result before anyone relies on it.",
   years: "6"
