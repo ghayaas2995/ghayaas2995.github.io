@@ -21,7 +21,7 @@ window.PROFILE = {
   resumePdf: "", // PLACEHOLDER: add assets/Mohamed_Ghayaas_Anjum_Resume.pdf and put that path here
   headshot: "assets/img/profile/animated.jpg",
   introVideo: "", // PLACEHOLDER: YouTube embed URL for the avatar intro, e.g. https://www.youtube-nocookie.com/embed/VIDEO_ID
-  lede: "Six years turning messy real-world data into machine learning and AI systems that hold up in front of regulators, clients and leadership. I work end to end with text, audio and image data, taking each project from concept to production services and the dashboards built on them, evaluating every result before anyone relies on it.",
+  lede: "Six years turning messy real-world data into machine learning and AI systems that hold up in front of regulators, clients and leadership. I work end to end with text, audio and image data, across different domains, taking each project from concept to production services, evaluating every result before anyone relies on it.",
   years: "6"
 };
 
