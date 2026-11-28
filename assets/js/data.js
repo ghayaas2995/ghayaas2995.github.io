@@ -854,7 +854,7 @@ window.PROJECTS = [
   {
     id: "itsm-forecasting",
     title: "IT service management: ticket forecasting and classification",
-    kind: "academic", org: "Project on a company ticket dataset",
+    kind: "production", org: "Rubixe, client engagement",
     domains: ["other"], area: "Time series",
     tags: ["Time series", "ARIMA", "Classification", "SMOTE", "SQL", "Feature engineering"],
     featured: false,
