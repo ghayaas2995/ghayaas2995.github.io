@@ -49,11 +49,11 @@ window.EXPERIENCE = [
     place: "Calgary, AB",
     period: "Oct 2022 – Jul 2026",
     points: [
-      "Shipped a 10-model CNN ensemble for environmental noise classification (95.3% accuracy on 4,730 held-out clips), then a Gemini 2.5 Flash classification service with schema-constrained output and analyst review.",
-      "Built a retrieval-augmented assistant over 17,000+ Alberta Utilities Commission noise filings, turning a multi-day wait on the regulator into a query with cited sources.",
-      "Designed a re-runnable ISO 14224 equipment records pipeline that structures a 15-year field survey archive into one canonical record per physical asset.",
-      "Replaced a full analyst day of Excel work per monitoring site with a parameterized Python pipeline (about 5 minutes per site) that became the reference for the company's transportation noise product.",
-      "Built a Power BI leadership platform over MongoDB (via Databricks), Xero, Dynamics and SharePoint, including a custom OAuth2 Power Query connector for Xero."
+      "Shipped a 10-model CNN ensemble for environmental noise classification (95.3% accuracy on 4,730 held-out clips), then a Gemini 2.5 Flash classification service with schema-constrained output and analyst review, removing hundreds of analyst hours of manual listening per survey and making compliance results consistent across analysts.",
+      "Built a retrieval-augmented assistant over 17,000+ Alberta Utilities Commission noise filings, turning a multi-day wait on the regulator into a query with cited sources answered in seconds, while avoiding an estimated CAD 2,000–3,000 per month in managed document-processing cost.",
+      "Designed a re-runnable ISO 14224 equipment records pipeline that structures a 15-year field survey archive into one canonical record per physical asset, giving the company's sound power prediction and classification models a clean, de-duplicated training base.",
+      "Replaced a full analyst day of Excel work per monitoring site with a parameterized Python pipeline (about 5 minutes per site) that became the reference for the company's transportation noise product; on one 7-location program, about 7 analyst days became about 35 minutes.",
+      "Built a Power BI leadership platform over MongoDB (via Databricks), Xero, Dynamics and SharePoint, including a custom OAuth2 Power Query connector for Xero, replacing a manual four-system reconciliation before every leadership meeting with one always-current view across Canada and Australia."
     ]
   },
   {
@@ -94,11 +94,11 @@ window.CERTIFICATIONS = [
 
 window.SKILLS = [
   { group: "Languages and data", items: ["Python", "SQL", "R", "SAS", "TypeScript", "DAX", "Power Query (M)", "MATLAB"] },
-  { group: "Machine learning", items: ["scikit-learn", "XGBoost", "TensorFlow / Keras", "CNNs and ensembles", "Transfer learning (YAMNet, Xception)", "Time series (ARIMA)", "Regression and hypothesis testing", "Clustering", "Feature selection"] },
-  { group: "Generative AI", items: ["Gemini 2.5 Flash", "OpenAI GPT-4o", "LangChain", "RAG and vector search (AstraDB)", "Schema-constrained output (Pydantic)", "Prompt design for grounding"] },
-  { group: "Cloud and engineering", items: ["Azure ML", "Azure Functions", "Azure Blob Storage", "Azure Databricks", "FastAPI", "Next.js", "Docker", "MongoDB", "PostgreSQL", "Git"] },
-  { group: "BI and geospatial", items: ["Power BI", "GeoPandas", "QGIS", "OpenStreetMap", "Folium maps", "Streamlit"] },
-  { group: "System design", items: ["LLM services with schema-constrained output and human review", "RAG architecture and vector search", "REST APIs (FastAPI) with Next.js front ends", "Serverless pipelines (Azure Functions)", "Idempotent, re-runnable ETL (natural-key upserts)", "Resumable batch jobs with retry and backoff", "Blob storage for media and model outputs", "Model ensembles with confidence thresholds", "Secure BI (VNet, gateways, least-privilege OAuth2)", "Docker and CI/CD"] }
+  { group: "Machine learning", items: ["scikit-learn", "XGBoost", "TensorFlow / Keras", "CNNs and ensembles", "Transfer learning (YAMNet, Xception)", "Time series (ARIMA)", "Regression and hypothesis testing", "Clustering", "Feature selection", "Class-imbalance handling", "Held-out evaluation"] },
+  { group: "Generative AI", items: ["Gemini 2.5 Flash", "OpenAI GPT-4o", "LangChain", "RAG", "Embeddings and chunking strategy", "Vector stores (AstraDB)", "Prompt engineering and grounding", "Structured output (Pydantic, JSON schema)", "Multimodal LLMs (audio + sensor context)", "Hallucination controls and human-in-the-loop review", "Hugging Face (FinBERT)", "Local LLMs (Ollama)", "LLM cost optimization"] },
+  { group: "Cloud and engineering", items: ["Azure ML", "Azure Databricks", "Databricks SQL Warehouse", "Delta Lake", "PySpark", "Azure Synapse", "Azure Functions", "Azure Blob Storage", "Azure Custom Vision", "Cosmos DB (MongoDB API)", "MongoDB", "PostgreSQL", "FastAPI", "Next.js", "Microsoft Graph API", "Docker", "Git", "CI/CD", "pytest"] },
+  { group: "BI and geospatial", items: ["Power BI", "Power BI Service and gateways", "Power Query custom connectors", "Dataverse", "Matplotlib", "Seaborn", "Plotly", "Streamlit", "GeoPandas", "Shapely", "GDAL", "GeoJSON", "QGIS", "OpenStreetMap (osmnx)", "Folium maps", "Spatial indexing (2dsphere)"] },
+  { group: "System design", items: ["REST API design and model serving", "Asynchronous background jobs", "Caching and idempotent reprocessing", "Rate limiting, retries and exponential backoff", "Event- and schedule-driven processing", "Resumable, checkpointed batch pipelines", "Data contracts and schema validation", "Monitoring, logging and audit trails", "Cost-aware architecture (auto-suspend, consumption plans)", "Network isolation and least-privilege access (VNet, OAuth2)"] }
 ];
 
 /* kind: "production" (professional work), "personal", "academic" (older projects, listed under Other ML projects) */

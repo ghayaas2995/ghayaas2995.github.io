@@ -54,7 +54,7 @@
         </nav>
       </div>
       <div class="tabs-wrap"><div class="wrap tabs-row"><span class="tabs-label" title="Projects and case studies">${I.folder}<span>Projects</span></span><nav class="tabs" aria-label="Projects and case studies by category">
-        ${Object.entries(D).map(([k, d]) => `<a href="category.html?c=${k}" style="--c:${d.color}" ${k === activeCat ? 'aria-current="page"' : ""}>${esc(d.short)}</a>`).join("")}
+        ${Object.entries(D).map(([k, d]) => `<a href="category.html?c=${k}" style="--c:${d.color}" ${k === activeCat ? 'aria-current="page"' : ""}>${esc(d.short)}<span class="n">${inCat(k).length}</span></a>`).join("")}
       </nav></div></div>`;
     document.body.prepend(head);
     const skip = document.createElement("a");
@@ -174,7 +174,7 @@
 
       <section id="contact"><div class="wrap contact">
         <div class="card"><h2>Let's talk</h2>
-          <p>${esc(P.status)} I'm happy to walk through any of my projects in detail.</p>
+          <p>${esc(P.status)} I'm eager to learn about your team's goals and discover how I can add value to your organization, and I'd welcome a conversation.</p>
           <div class="row"><a class="btn" href="mailto:${esc(P.email)}">${I.mail} ${esc(P.email)}</a>
           ${P.linkedin ? `<a class="btn ghost" href="${esc(P.linkedin)}">LinkedIn</a>` : ""}
           <a class="btn ghost" href="${esc(P.github)}">GitHub</a></div>

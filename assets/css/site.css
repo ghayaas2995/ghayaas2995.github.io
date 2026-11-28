@@ -347,3 +347,7 @@ a.ccard .cfoot { color: var(--primary); font-weight: 700; }
 .tabs a { padding: 7px 11px; font-size: 0.8125rem; gap: 6px; }
 .tabs-label { padding-right: 12px; }
 @media (min-width: 1001px) { .tabs { flex-wrap: wrap; overflow: visible; } }
+
+.tabs .n { min-width: 18px; height: 18px; padding: 0 5px; font-size: 0.6875rem; border-radius: 5px; }
+.tabs a { padding: 6px 9px; gap: 5px; }
+.tabs { gap: 6px; }
