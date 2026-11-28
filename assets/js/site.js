@@ -100,6 +100,7 @@
     chrome(null);
     const X = window.EXPERIENCE, E = window.EDUCATION, C = window.CERTIFICATIONS, S = window.SKILLS;
     const prodCount = PR.filter((p) => p.kind === "production").length;
+    const deployedCount = PR.filter((p) => p.deployed).length;
     const heroSkills = ["Python", "SQL", "TensorFlow / Keras", "scikit-learn", "LangChain", "RAG", "Gemini", "OpenAI", "Azure ML", "Azure Databricks", "Azure Functions", "Power BI", "FastAPI", "MongoDB", "GeoPandas", "Statistics"];
     const first = Object.keys(D)[0];
     const video = P.introVideo
@@ -128,9 +129,9 @@
           <figure class="portrait card">
             ${P.headshot ? `<img src="${esc(P.headshot)}" alt="Portrait of ${esc(P.name)}">` : slot("Headshot", "Set <code>PROFILE.headshot</code>.")}
             <div class="mini-stats">
-              <div><b>${esc(P.years)} yrs</b><span>Experience</span></div>
-              <div><b>${prodCount}</b><span>Production systems</span></div>
-              <div><b>${PR.length}</b><span>Projects</span></div>
+              <div><b>${prodCount}</b><span>Professional projects</span></div>
+              <div><b>${deployedCount}</b><span>Deployed systems</span></div>
+              <div><b>${PR.length}</b><span>Projects in total</span></div>
             </div>
           </figure>
         </div>
@@ -146,9 +147,9 @@
 
       <section id="education"><div class="wrap edu-grid">
         <div class="edu-intro"><h2>Education</h2>
-          <p>My Indian engineering degrees are verified by World Education Services (WES), confirming their authenticity and Canadian equivalency.</p></div>
+          <p>My international engineering degrees are assessed by World Education Services (WES) as equivalent to Canadian credentials.</p></div>
         <div class="edu-list">${E.map((e) => `<article class="card ecard">
-          <div class="etop"><span class="logo">${I.cap}</span>${e.wes ? `<span class="label success">${I.check} Verified by WES</span>` : ""}</div>
+          <div class="etop"><span class="logo${e.logo ? " img" : ""}">${e.logo ? `<img src="${esc(e.logo)}" alt="${esc(e.where)} logo">` : I.cap}</span>${e.wes ? `<span class="label success">${I.check} Verified by WES</span>` : ""}</div>
           <div class="xrow"><h3>${esc(e.what)}</h3><span class="dates">${esc(e.when)}</span></div>
           <div class="xorg"><span class="overline">${esc(e.where)}</span><span class="loc">${I.pin}${esc(e.place)}</span></div>
           ${e.note ? `<p class="enote">${esc(e.note)}</p>` : ""}
@@ -160,7 +161,7 @@
         <div class="cert-grid">${C.map((c) => {
           const inner = `<div class="ctop"><span class="cmark" style="--c:${esc(c.color)}">${esc(c.mark)}</span></div>
             <div class="cbody"><h3>${esc(c.title)}</h3><p class="corg">${esc(c.org)}</p></div>
-            <div class="cfoot">${c.url ? `View credential ${I.ext}` : EDIT ? `<span class="slot-inline">Add link in CERTIFICATIONS.url</span>` : `<span>Credential available on request</span>`}</div>`;
+            <div class="cfoot">${c.url ? `${esc(c.linkText || "View credential")} ${I.ext}` : EDIT ? `<span class="slot-inline">Add link in CERTIFICATIONS.url</span>` : `<span>Credential available on request</span>`}</div>`;
           return c.url ? `<a class="card ccard" href="${esc(c.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="card ccard">${inner}</div>`;
         }).join("")}</div>
       </div></section>

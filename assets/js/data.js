@@ -26,7 +26,7 @@ window.PROFILE = {
 };
 
 window.DOMAINS = {
-  genai: { name: "Generative AI and computer vision", short: "Generative AI", color: "#7635DC",
+  genai: { name: "Generative and Agentic AI", short: "Generative and Agentic AI", color: "#7635DC",
     blurb: "Production LLM and vision systems: a Gemini audio classification service, retrieval over regulatory filings, and imagery-based residence detection, each built so a person can check every result." },
   dataeng: { name: "Data engineering and cloud migration", short: "Data Engineering", color: "#B76E00",
     blurb: "Re-runnable pipelines that turn messy archives and government datasets into canonical, queryable stores, and a resumable cross-tenant SharePoint migration." },
@@ -62,7 +62,8 @@ window.EXPERIENCE = [
     place: "Bangalore, India",
     period: "Aug 2020 – Aug 2021",
     points: [
-      "Forecast quarterly IT incident volume from service-ticket history and built a classifier that routed each incoming ticket to the right queue."
+      "Sourced incident data from MySQL to improve a client's incident management: predicted high-priority tickets, forecast quarterly and annual incident volume with ARIMA, and auto-tagged tickets to the right department with 99% accuracy so each was handled by priority.",
+      "Built and compared KNN, decision tree, random forest, Naive Bayes and SVM classifiers in Python to identify bank customers likely to subscribe to a term deposit, selecting the best performer at 98% accuracy."
     ]
   },
   {
@@ -71,23 +72,24 @@ window.EXPERIENCE = [
     place: "Bangalore, India",
     period: "Jan 2019 – Mar 2020",
     points: [
-      "Redesigned a provincial property-records database in MySQL and wrote Python automation to validate and correct coordinates across large XML exports that had been checked by hand."
+      "Redesigned and maintained a provincial property database in MySQL that administered real-time GIS surveys of properties, saving significant cost and increasing the monthly survey completion target by 30%.",
+      "Automated coordinate corrections in property XML files from onsite surveyors and the ArcGIS mapping team with Python scripts, cutting processing time by 80%."
     ]
   }
 ];
 
 window.EDUCATION = [
-  { what: "Post-Degree Diploma in Data Analytics", note: "Distinction, Dean's Honour Roll", where: "Langara College", place: "Vancouver, BC", when: "2022", wes: false },
-  { what: "Master of Engineering (M.Tech), Structural Engineering", note: "Distinction", where: "Visvesvaraya Technological University", place: "Karnataka, India", when: "2018", wes: true },
-  { what: "Bachelor of Engineering, Civil Engineering", note: "", where: "Visvesvaraya Technological University", place: "Karnataka, India", when: "2016", wes: true }
+  { what: "Post-Degree Diploma in Data Analytics", note: "Distinction, Dean's Honour Roll", where: "Langara College", place: "Vancouver, BC", when: "2022", wes: false, logo: "assets/img/logos/langara.svg" },
+  { what: "Master of Engineering (M.Tech), Structural Engineering", note: "Distinction", where: "Visvesvaraya Technological University", place: "Karnataka, India", when: "2018", wes: true, logo: "assets/img/logos/vtu.png" },
+  { what: "Bachelor of Engineering, Civil Engineering", note: "", where: "Visvesvaraya Technological University", place: "Karnataka, India", when: "2016", wes: true, logo: "assets/img/logos/vtu.png" }
 ];
 
 /* Certifications: paste the credential link into "url" to make the card clickable. */
 window.CERTIFICATIONS = [
-  { title: "Engineer in Training (E.I.T.)", org: "APEGA", mark: "AP", color: "#0351AB", url: "" },
-  { title: "Azure Data Fundamentals (DP-900)", org: "Microsoft", mark: "MS", color: "#078DEE", url: "" },
-  { title: "Certified Data Scientist (CDS DS2050)", org: "IABAC", mark: "IA", color: "#7635DC", url: "" },
-  { title: "Educational Credential Assessment (ECA)", org: "World Education Services (WES)", mark: "WES", color: "#118D57", url: "" }
+  { title: "Engineer in Training (E.I.T.)", org: "APEGA", mark: "AP", color: "#0351AB", url: "assets/img/certs/apega-registrant-card.png", linkText: "View registrant card" },
+  { title: "Azure Data Fundamentals (DP-900)", org: "Microsoft", mark: "MS", color: "#078DEE", url: "https://www.credly.com/badges/da4077fa-2fe3-41da-8f46-0eb3a5c738fc/linked_in_profile" },
+  { title: "Certified Data Scientist (CDS DS2050)", org: "IABAC", mark: "IA", color: "#7635DC", url: "https://iabac.org/certifications/verify-certificate?certNum=IAB1120171831" },
+  { title: "Educational Credential Assessment (ECA)", org: "World Education Services (WES)", mark: "WES", color: "#118D57", url: "https://badges.wes.org/Evidence?i=59d228dc-879f-4a75-a5c8-8918b73668f0&type=ca" }
 ];
 
 window.SKILLS = [
@@ -103,7 +105,7 @@ window.SKILLS = [
 window.PROJECTS = [
   /* ---------------- Professional work ---------------- */
   {
-    id: "noise-event-classifier",
+    id: "noise-event-classifier", deployed: true,
     title: "Noise event classification: from CNN ensemble to Gemini service",
     kind: "production", org: "",
     domains: ["genai"],
@@ -211,7 +213,7 @@ window.PROJECTS = [
     slots: ["Screenshot of the Streamlit chat with a sample cited answer"]
   },
   {
-    id: "equipment-records-pipeline",
+    id: "equipment-records-pipeline", deployed: true,
     title: "ISO 14224 equipment records pipeline for a 15-year survey archive",
     kind: "production", org: "",
     domains: ["dataeng"],
@@ -271,7 +273,7 @@ window.PROJECTS = [
     slots: ["Diagram or screenshot of one package's hierarchy (anonymized)"]
   },
   {
-    id: "transportation-noise-pipeline",
+    id: "transportation-noise-pipeline", deployed: true,
     title: "Transportation noise monitoring pipeline",
     kind: "production", org: "",
     domains: ["stats"],
@@ -486,7 +488,7 @@ window.PROJECTS = [
     slots: []
   },
   {
-    id: "solar-land-screening",
+    id: "solar-land-screening", deployed: true,
     title: "Solar farm land screening: soil and LSRS serverless ETL",
     kind: "production", org: "",
     domains: ["dataeng"],
@@ -530,7 +532,7 @@ window.PROJECTS = [
     slots: []
   },
   {
-    id: "residence-detection",
+    id: "residence-detection", deployed: true,
     title: "Geospatial base layers and vision-based residence detection",
     kind: "production", org: "",
     domains: ["genai"],
@@ -628,7 +630,7 @@ window.PROJECTS = [
     slots: []
   },
   {
-    id: "leadership-kpi-platform",
+    id: "leadership-kpi-platform", deployed: true,
     title: "Leadership KPI platform in Power BI with a custom Xero connector",
     kind: "production", org: "",
     domains: ["databricks"],
