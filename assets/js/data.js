@@ -35,7 +35,7 @@ window.DOMAINS = {
   stats: { name: "Statistical analysis and process automation", short: "Stats and Automation", color: "#118D57",
     blurb: "Regression, hypothesis testing and signal processing on sensor data, and the automation that turned analyst days into minutes." },
   personal: { name: "Personal projects", short: "Personal", color: "#C4285F",
-    blurb: "Projects I built on my own time: a market data platform for strategy research and a scraper that informed a real business decision." },
+    blurb: "Built on my own time: a crypto market data platform used to test trading strategies, with each verdict backed by evidence." },
   healthcare: { name: "Healthcare", short: "Healthcare", color: "#B71D18",
     blurb: "Medical imaging, clinical outcome analysis and public health prediction, with careful handling of small, messy and imbalanced data." },
   other: { name: "Other machine learning", short: "Other ML", color: "#0351AB",
@@ -98,7 +98,7 @@ window.SKILLS = [
   { group: "Generative AI", items: ["Gemini 2.5 Flash", "OpenAI GPT-4o", "LangChain", "RAG and vector search (AstraDB)", "Schema-constrained output (Pydantic)", "Prompt design for grounding"] },
   { group: "Cloud and engineering", items: ["Azure ML", "Azure Functions", "Azure Blob Storage", "Azure Databricks", "FastAPI", "Next.js", "Docker", "MongoDB", "PostgreSQL", "Git"] },
   { group: "BI and geospatial", items: ["Power BI", "GeoPandas", "QGIS", "OpenStreetMap", "Folium maps", "Streamlit"] },
-  { group: "Domain", items: ["Environmental acoustics", "AER Directive 038", "ISO 14224", "Alberta regulatory process (AUC)", "Structural engineering"] }
+  { group: "System design", items: ["LLM services with schema-constrained output and human review", "RAG architecture and vector search", "REST APIs (FastAPI) with Next.js front ends", "Serverless pipelines (Azure Functions)", "Idempotent, re-runnable ETL (natural-key upserts)", "Resumable batch jobs with retry and backoff", "Blob storage for media and model outputs", "Model ensembles with confidence thresholds", "Secure BI (VNet, gateways, least-privilege OAuth2)", "Docker and CI/CD"] }
 ];
 
 /* kind: "production" (professional work), "personal", "academic" (older projects, listed under Other ML projects) */
@@ -710,37 +710,7 @@ window.PROJECTS = [
     note: "Code is private and available on request.",
     slots: []
   },
-  {
-    id: "turo-market-scraper",
-    title: "Turo car-sharing market scraper",
-    kind: "personal", org: "Personal project",
-    domains: ["personal"],
-    tags: ["Web scraping", "Data engineering", "Market analytics", "Power BI"],
-    featured: false,
-    summary: "Collects every listed car in a city and each car's 365-day price and availability calendar, on a schedule, to study a peer-to-peer rental market.",
-    problem: "To decide whether to host cars on Turo, I needed market data: what is listed, at what price, and how bookings change week to week. None of it is published as a dataset.",
-    built: [
-      "Two passes: a search sweep that splits queries by car type and price range whenever a result hits the 200-car cap, then a 365-day calendar pass per car.",
-      "Paced, browser-like requests so a full city completes reliably.",
-      "Writes dated raw and tidy files ready for Excel or Power BI, with optional database loading, so weekly runs build a history."
-    ],
-    results: [
-      "After building it, I bought cars and started hosting them on Turo."
-    ],
-    impact: "",
-    stack: ["Python", "uv", "JSONL", "Power BI"],
-    flow: `flowchart LR
-  A[City] --> B[Search sweep]
-  B --> C{Hit 200 cap?}
-  C -- yes --> D[Split by type, then price]
-  D --> B
-  C -- no --> E[Car list]
-  E --> F[365-day calendar per car]
-  F --> G[Dated files for BI]`,
-    talking: "",
-    note: "Code is private and available on request.",
-    slots: ["Chart of average daily price by vehicle type in Calgary"]
-  },
+
 
 
   /* ---------------- Earlier projects on GitHub ---------------- */

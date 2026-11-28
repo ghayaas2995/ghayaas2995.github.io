@@ -112,14 +112,6 @@ window.COVERS = {
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
   "source": "https://www.flickr.com/photos/21649179@N00/11464052775"
  },
- "turo-market-scraper": {
-  "src": "assets/img/covers/turo-market-scraper.jpg",
-  "title": "Electric Car License Plates",
-  "creator": "jurvetson",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-  "source": "https://www.flickr.com/photos/44124348109@N01/3391637194"
- },
  "skin-cancer-cnn": {
   "src": "assets/img/covers/skin-cancer-cnn.jpg",
   "title": "Skin 2",

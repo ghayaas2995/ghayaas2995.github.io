@@ -27,6 +27,7 @@
     cap: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>',
     menu: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
     doc: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 13h6M9 17h6"/></svg>',
+    folder: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
     check: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>'
   };
 
@@ -52,8 +53,8 @@
           <a class="cta" href="index.html#contact">Contact</a>
         </nav>
       </div>
-      <div class="tabs-wrap"><div class="wrap"><nav class="tabs" aria-label="Projects by category">
-        ${Object.entries(D).map(([k, d]) => `<a href="category.html?c=${k}" style="--c:${d.color}" ${k === activeCat ? 'aria-current="page"' : ""}>${esc(d.short)}<span class="n">${inCat(k).length}</span></a>`).join("")}
+      <div class="tabs-wrap"><div class="wrap tabs-row"><span class="tabs-label" title="Projects and case studies">${I.folder}<span>Projects</span></span><nav class="tabs" aria-label="Projects and case studies by category">
+        ${Object.entries(D).map(([k, d]) => `<a href="category.html?c=${k}" style="--c:${d.color}" ${k === activeCat ? 'aria-current="page"' : ""}>${esc(d.short)}</a>`).join("")}
       </nav></div></div>`;
     document.body.prepend(head);
     const skip = document.createElement("a");
@@ -131,7 +132,7 @@
             <div class="mini-stats">
               <div><b>${prodCount}</b><span>Professional projects</span></div>
               <div><b>${deployedCount}</b><span>Deployed systems</span></div>
-              <div><b>${PR.length}</b><span>Projects in total</span></div>
+              <div><b>30+</b><span>ML projects</span></div>
             </div>
           </figure>
         </div>
