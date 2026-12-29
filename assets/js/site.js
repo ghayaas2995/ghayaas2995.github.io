@@ -1,6 +1,6 @@
 /* Renders the portfolio from data.js and covers.js. No build step: edit data.js, commit, done. */
 (function () {
-  const P = window.PROFILE, D = window.DOMAINS, PR = window.PROJECTS, CV = window.COVERS || {};
+  const P = window.PROFILE, D = window.DOMAINS, PR = window.PROJECTS.filter((p) => !p.hidden), CV = window.COVERS || {};
   const qs = new URLSearchParams(location.search);
 
   // Edit mode shows placeholders. On with ?edit=1, off with ?edit=0.

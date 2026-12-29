@@ -13,7 +13,7 @@ All text lives in `assets/js/data.js`:
 | Name, contact, LinkedIn, resume PDF, headshot, intro video | `PROFILE` |
 | Project category pages and tab labels (name, short label, colour, description) | `DOMAINS` (each opens as `category.html?c=<key>`) |
 | Work history, education (`wes: true` adds the WES badge), certifications (`url` makes the card clickable), skills | `EXPERIENCE`, `EDUCATION`, `CERTIFICATIONS`, `SKILLS` |
-| Projects | `PROJECTS` (one object per project; `id` becomes `project.html?id=<id>`; `domains` holds the one category the project belongs to; `arch` is the optional production system diagram) |
+| Projects | `PROJECTS` (one object per project; `id` becomes `project.html?id=<id>`; `domains` holds the one category the project belongs to; `arch` is the optional production system diagram; `hidden: true` takes a project off the site, counts and direct link included, until you remove it) |
 
 Each project has a `flow` field written in [Mermaid](https://mermaid.js.org/syntax/flowchart.html). That is the diagram on the project page. Add screenshots by putting files in `assets/img/projects/` and listing them under `images: [{ src, caption }]`.
 

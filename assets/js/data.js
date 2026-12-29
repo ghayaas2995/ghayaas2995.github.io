@@ -488,7 +488,7 @@ window.PROJECTS = [
     slots: []
   },
   {
-    id: "solar-land-screening", deployed: true,
+    id: "solar-land-screening", deployed: true, hidden: true,
     title: "Solar farm land screening: soil and LSRS serverless ETL",
     kind: "production", org: "",
     domains: ["dataeng"],
