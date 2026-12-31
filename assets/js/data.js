@@ -676,7 +676,7 @@ window.PROJECTS = [
   /* ---------------- Personal projects (private code) ---------------- */
   {
     id: "medrag-clinical-guidelines", deployed: true,
-    title: "MedRAG: clinical guideline answers with evidence",
+    title: "Clinical Evidence Assistant: RAG over WHO and PubMed for cited answers",
     kind: "personal", org: "Personal project",
     domains: ["genai", "healthcare"],
     tags: ["RAG", "Vector search", "LLM evaluation", "Prompt engineering", "AWS", "CI/CD", "Infrastructure as code", "API design"],
