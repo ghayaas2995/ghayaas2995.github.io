@@ -146,7 +146,7 @@ section { padding: 88px 0; }
 .cover svg .line { fill: none; stroke: var(--c); stroke-width: 2; opacity: 0.8; }
 .cover svg .limit { stroke: var(--c); stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.45; }
 .cover svg rect { fill: var(--c); opacity: 0.08; }
-.cover .badge { position: absolute; top: 14px; left: 14px; background: rgba(255, 255, 255, 0.9); }
+.cover .badge, .slats .badge { position: absolute; top: 14px; left: 14px; background: rgba(255, 255, 255, 0.9); }
 .pcard .body { padding: 22px 24px 16px; flex-grow: 1; }
 .pcard h3 { margin: 0 0 4px; }
 .pcard .sub { font-size: 0.875rem; color: var(--c); font-weight: 600; margin-bottom: 10px; }
@@ -159,19 +159,72 @@ section { padding: 88px 0; }
 .also a { display: inline-flex; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); font-weight: 600; font-size: 0.875rem; background: var(--bg); }
 .also a:hover { text-decoration: none; border-color: var(--primary); color: var(--primary); }
 
-/* Experience */
+/* Rotating sections: every item sits in the same grid cells, so the height never jumps; --per is the number shown at once */
+.rot { --per: 1; position: relative; }
+.rot.skills { --per: 3; }
+.rot-stage { display: grid; grid-template-columns: repeat(var(--per), minmax(0, 1fr)); gap: 24px; position: relative; touch-action: pan-y; }
+.rot-stage.card { padding: 0; overflow: hidden; user-select: none; transition: box-shadow 0.2s; }
+.rot-stage.card:hover { box-shadow: var(--shadow-hover); }
+.rot-item { grid-row: 1; opacity: 0; pointer-events: none; }
+.rot-item.on { opacity: 1; pointer-events: auto; z-index: 1; }
+.turning .rot-item.out { opacity: 1; }
+.turning.skills .rot-item, .slats > div { backface-visibility: hidden; }
+.slats { position: absolute; z-index: 2; overflow: hidden; background: var(--text); pointer-events: none; }
+.slats > div { position: absolute; top: 0; height: 100%; overflow: hidden; }
+.slats img { position: absolute; top: 0; height: 100%; max-width: none; object-fit: cover; object-position: center; }
+/* Arrows sit beside the tile, or on its edge when the screen has no room beside it */
+.rot-btn { position: absolute; z-index: 3; top: 50%; width: 44px; height: 44px; margin-top: -22px; padding: 0; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); color: var(--text); box-shadow: var(--shadow-card); cursor: pointer; transition: background 0.2s, color 0.2s; }
+.rot-btn:hover { background: var(--text); border-color: var(--text); color: #fff; }
+.rot-btn:focus-visible { border-radius: 50%; }
+.rot-btn.prev { left: -64px; }
+.rot-btn.next { right: -64px; }
+.rot-btn.prev .ico { transform: scaleX(-1); }
+@media (max-width: 1320px) {
+  .rot-btn { width: 40px; height: 40px; margin-top: -20px; }
+  .rot-btn.prev { left: -20px; }
+  .rot-btn.next { right: -20px; }
+}
+@media (max-width: 1000px) { .rot.skills { --per: 2; } }
+@media (max-width: 640px) { .rot.skills { --per: 1; } }
+
+/* Featured work: cover left, summary and skills right; the whole card links to the project */
+.fcard { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); }
+.fcard .cover { aspect-ratio: auto; min-height: 100%; border-bottom: 0; }
+.fcard .cover img { object-position: center; }
+.fbody { padding: 30px 32px 28px; display: flex; flex-direction: column; align-items: flex-start; }
+.fcard h3 { font-family: var(--font-head); font-size: 1.5rem; font-weight: 700; line-height: 1.25; }
+.fcard h3 a { color: inherit; }
+.fcard h3 a:hover { text-decoration: none; }
+.fcard h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.fcard h3 a:focus-visible { outline: none; }
+.fcard h3 a:focus-visible::after { outline: 2px solid var(--primary); outline-offset: -2px; }
+.ftext { margin: 10px 0 18px; color: var(--text-2); }
+.fmore { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 20px; font-size: 0.9375rem; font-weight: 700; }
+.fmore .ico { transition: transform 0.2s; }
+.fcard:hover .fmore { color: var(--primary); }
+.fcard:hover .fmore .ico { transform: translateX(4px); }
+@media (max-width: 1000px) {
+  .fcard { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .fcard .cover { aspect-ratio: 5 / 2; min-height: 0; }
+}
+@media (max-width: 640px) {
+  .fbody { padding: 22px 22px 24px; }
+  .fcard .cover { aspect-ratio: 2 / 1; }
+}
+
+/* Professional experience: one card per role */
 .xlist { display: grid; gap: 24px; }
-.xcard { padding: 28px 28px 20px; transition: box-shadow 0.2s; }
+.xcard { padding: 28px; transition: box-shadow 0.2s; }
 .xcard:hover { box-shadow: var(--shadow-hover); }
 .xtop { border-left: 4px solid var(--primary); padding-left: 16px; }
+.xcard p { margin: 16px 0 0; font-size: 0.9375rem; color: var(--text-2); }
+
+/* Title row with date, and the line under it (experience, education) */
 .xrow { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .xrow h3 { font-size: 1.1875rem; }
 .xrow .dates { font-size: 0.875rem; color: var(--text-2); }
 .xorg { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 2px; align-items: center; }
 .xorg .loc { margin: 0; color: var(--text-3); font-size: 0.8125rem; }
-.xcard ul { margin: 16px 0 0; padding-left: 1.2em; }
-.xcard li { margin-bottom: 8px; font-size: 0.9375rem; }
-.xcard li::marker { color: var(--primary); }
 
 .edu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .edu .card { padding: 28px 24px; }
@@ -180,7 +233,6 @@ section { padding: 88px 0; }
 .edu p { margin: 0; font-size: 0.9375rem; color: var(--text-2); }
 .certs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .certs .card { padding: 20px 24px; display: flex; gap: 14px; align-items: center; font-weight: 600; }
-.skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .skills .card { padding: 24px; }
 .skills h3 { margin-bottom: 12px; }
 .subhead { font-size: 1.5rem; margin: 56px 0 24px; }
@@ -256,12 +308,12 @@ section { padding: 88px 0; }
   .p-side { position: static; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .outcomes { grid-template-columns: repeat(2, 1fr); }
-  .edu, .certs, .skills { grid-template-columns: 1fr 1fr; }
+  .edu, .certs { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
   section { padding: 64px 0; }
   .hero { padding: 64px 0 56px; }
-  .grid, .outcomes, .edu, .certs, .skills { grid-template-columns: 1fr; }
+  .grid, .outcomes, .edu, .certs { grid-template-columns: 1fr; }
   .pager { grid-template-columns: 1fr; }
   .pager .next { text-align: left; }
   .p-main .card:not(.flush) { padding: 24px; }

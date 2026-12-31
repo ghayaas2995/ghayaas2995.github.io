@@ -104,6 +104,22 @@ window.COVERS = {
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
   "source": "https://www.flickr.com/photos/9266894@N02/2641110677"
  },
+ "medrag-clinical-guidelines": {
+  "src": "assets/img/covers/medrag-clinical-guidelines.jpg",
+  "title": "Blood Pressure Monitoring",
+  "creator": "NIHClinicalCenter",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/46300592@N02/27220715721"
+ },
+ "cold-chain-logistics-assistant": {
+  "src": "assets/img/covers/cold-chain-logistics-assistant.jpg",
+  "title": "Refrigerated (reefer) containers",
+  "creator": "JAXPORT",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/24847875@N05/3221245218"
+ },
  "crypto-research-platform": {
   "src": "assets/img/covers/crypto-research-platform.jpg",
   "title": "bitcoins piles",

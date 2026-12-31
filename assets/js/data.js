@@ -1,10 +1,12 @@
 /*
   Portfolio content. Edit this file to change any text on the site.
   - Every project lives in PROJECTS. Its "id" becomes the URL: project.html?id=<id>
-  - "domains" decides which domain pages list the project (keys from DOMAINS).
+  - "domains" decides which domain pages list the project (keys from DOMAINS). List several to show it
+    under each; the first one sets its colour and breadcrumb.
   - "images": add { src, caption } entries. Put files in assets/img/projects/.
   - "slots": image placeholders that only show in edit mode (add ?edit=1 to any URL).
   - "flow": a Mermaid diagram (https://mermaid.js.org). Keep labels short.
+  - "hideSource": true leaves out the Source card.
 */
 
 window.PROFILE = {
@@ -27,7 +29,7 @@ window.PROFILE = {
 
 window.DOMAINS = {
   genai: { name: "Generative and Agentic AI", short: "Generative and Agentic AI", color: "#7635DC",
-    blurb: "Production LLM and vision systems: a Gemini audio classification service, retrieval over regulatory filings, and imagery-based residence detection, each built so a person can check every result." },
+    blurb: "LLM, agent and vision systems: a Gemini audio classification service, RAG over regulatory filings, WHO guidelines and PubMed research, a LangGraph agent with Text-to-SQL, and imagery-based residence detection. Each is built so a person can check every result." },
   dataeng: { name: "Data engineering and cloud migration", short: "Data Engineering", color: "#B76E00",
     blurb: "Re-runnable pipelines that turn messy archives and government datasets into canonical, queryable stores, and a resumable cross-tenant SharePoint migration." },
   databricks: { name: "Azure Databricks and BI", short: "Databricks and BI", color: "#006C9C",
@@ -37,51 +39,51 @@ window.DOMAINS = {
   personal: { name: "Personal projects", short: "Personal", color: "#C4285F",
     blurb: "Built on my own time: a crypto market data platform used to test trading strategies, with each verdict backed by evidence." },
   healthcare: { name: "Healthcare", short: "Healthcare", color: "#B71D18",
-    blurb: "Medical imaging, clinical outcome analysis and public health prediction, with careful handling of small, messy and imbalanced data." },
+    blurb: "Clinical question answering with RAG, medical imaging, outcome analysis and public health prediction, with careful handling of small, messy and imbalanced data." },
   other: { name: "Other machine learning", short: "Other ML", color: "#0351AB",
     blurb: "Machine learning and statistics projects across forecasting, finance, sport, people analytics and recommender systems, each with its code on GitHub." }
 };
 
+/* Featured work on the home page, one slide each, in display order. "id" points to an entry in PROJECTS,
+   which supplies the title, cover and link. The section turns to the next one every 5 seconds (TURN_EVERY in site.js). */
+window.FEATURED = [
+  {
+    id: "noise-event-classifier",
+    text: "Audio classification for noise compliance surveys at oil and gas facilities. I benchmarked YAMNet transfer learning and a CNN on log-Mel spectrograms, shipped a bagged ensemble of 10 TensorFlow/Keras CNNs, then moved to a multimodal LLM service on Gemini 2.5 Flash with schema-constrained output and analyst review.",
+    skills: ["TensorFlow / Keras", "CNN ensemble", "Transfer learning (YAMNet)", "Log-Mel spectrograms", "Gemini 2.5 Flash", "Multimodal LLM", "Pydantic", "FastAPI", "Next.js", "Azure Blob Storage"]
+  },
+  {
+    id: "medrag-clinical-guidelines",
+    text: "Retrieval-augmented generation over WHO clinical guidelines and PubMed research articles. LlamaParse extracts the PDFs, BGE embeddings are indexed in Qdrant, and GPT-4o mini answers from the top 8 retrieved chunks with citations attached in code. DeepEval scores groundedness and relevance, and GitHub Actions with CloudFormation handles AWS releases.",
+    skills: ["RAG", "LlamaIndex", "LlamaParse", "Qdrant", "BGE embeddings", "GPT-4o mini", "DeepEval", "FastAPI", "Docker", "AWS CloudFormation", "GitHub Actions (OIDC)"]
+  },
+  {
+    id: "cold-chain-logistics-assistant",
+    text: "An agentic AI assistant for refrigerated freight. A LangGraph ReAct agent chains three tools: Text-to-SQL over SQL Server fleet telemetry, RAG over standard operating procedures in Pinecone, and a live weather API. Secured with a semantic view, least-privilege database access and a full audit log, and deployed on AWS EC2.",
+    skills: ["LangGraph", "ReAct agent", "Tool calling", "Text-to-SQL", "RAG", "Pinecone", "BGE-M3 embeddings", "SQL Server", "Docker", "AWS EC2", "GitHub Actions"]
+  }
+];
+
+/* One short overview per role; achievements belong on the project pages. */
 window.EXPERIENCE = [
   {
-    role: "Data Scientist",
-    org: "OpenCycle Technologies Inc.",
-    place: "Calgary, AB",
-    period: "Oct 2022 – Jul 2026",
-    points: [
-      "Shipped a 10-model CNN ensemble for environmental noise classification (95.3% accuracy on 4,730 held-out clips), then a Gemini 2.5 Flash classification service with schema-constrained output and analyst review, removing hundreds of analyst hours of manual listening per survey and making compliance results consistent across analysts.",
-      "Built a retrieval-augmented assistant over 17,000+ Alberta Utilities Commission noise filings, turning a multi-day wait on the regulator into a query with cited sources answered in seconds, while avoiding an estimated CAD 2,000–3,000 per month in managed document-processing cost.",
-      "Designed a re-runnable ISO 14224 equipment records pipeline that structures a 15-year field survey archive into one canonical record per physical asset, giving the company's sound power prediction and classification models a clean, de-duplicated training base.",
-      "Replaced a full analyst day of Excel work per monitoring site with a parameterized Python pipeline (about 5 minutes per site) that became the reference for the company's transportation noise product; on one 7-location program, about 7 analyst days became about 35 minutes.",
-      "Built a Power BI leadership platform over MongoDB (via Databricks), Xero, Dynamics and SharePoint, including a custom OAuth2 Power Query connector for Xero, replacing a manual four-system reconciliation before every leadership meeting with one always-current view across Canada and Australia."
-    ]
+    role: "Data Scientist", org: "OpenCycle Technologies Inc.", place: "Calgary, AB", period: "Oct 2022 – Jul 2026",
+    overview: "Data science and AI for Alberta's energy and oil & gas sector, taking solutions from problem definition to deployment. Served as analytical lead on a portfolio of 100+ noise monitoring and reporting projects for the province's municipal clients. The role covered machine learning on audio and sensor data, generative AI applications, data engineering on Azure and Databricks, and Power BI reporting for leadership."
   },
   {
-    role: "Data Science Consultant",
-    org: "Rubixe",
-    place: "Bangalore, India",
-    period: "Aug 2020 – Aug 2021",
-    points: [
-      "Sourced incident data from MySQL to improve a client's incident management: predicted high-priority tickets, forecast quarterly and annual incident volume with ARIMA, and auto-tagged tickets to the right department with 99% accuracy so each was handled by priority.",
-      "Built and compared KNN, decision tree, random forest, Naive Bayes and SVM classifiers in Python to identify bank customers likely to subscribe to a term deposit, selecting the best performer at 98% accuracy."
-    ]
+    role: "Data Science Consultant", org: "Rubixe", place: "Bangalore, India", period: "Aug 2020 – Aug 2021",
+    overview: "Client-facing machine learning projects in IT service management and banking. The role covered sourcing data from MySQL, exploratory analysis, classification and time series forecasting in Python, and model comparison and selection."
   },
   {
-    role: "Data Analyst",
-    org: "Microline Electronics",
-    place: "Bangalore, India",
-    period: "Jan 2019 – Mar 2020",
-    points: [
-      "Redesigned and maintained a provincial property database in MySQL that administered real-time GIS surveys of properties, saving significant cost and increasing the monthly survey completion target by 30%.",
-      "Automated coordinate corrections in property XML files from onsite surveyors and the ArcGIS mapping team with Python scripts, cutting processing time by 80%."
-    ]
+    role: "Data Analyst", org: "Microline Electronics", place: "Bangalore, India", period: "Jan 2019 – Mar 2020",
+    overview: "Data management for a provincial property survey program. The role covered the MySQL property database behind the GIS surveys, and Python scripting to prepare coordinate data with onsite surveyors and the ArcGIS mapping team."
   }
 ];
 
 window.EDUCATION = [
   { what: "Post-Degree Diploma in Data Analytics", note: "Distinction, Dean's Honour Roll", where: "Langara College", place: "Vancouver, BC", when: "2022", wes: false, logo: "assets/img/logos/langara.svg" },
   { what: "Master of Engineering (M.Tech), Structural Engineering", note: "Distinction", where: "Visvesvaraya Technological University", place: "Karnataka, India", when: "2018", wes: true, logo: "assets/img/logos/vtu.png" },
-  { what: "Bachelor of Engineering, Civil Engineering", note: "", where: "Visvesvaraya Technological University", place: "Karnataka, India", when: "2016", wes: true, logo: "assets/img/logos/vtu.png" }
+  { what: "Bachelor of Engineering, Civil Engineering", note: "Distinction", where: "Visvesvaraya Technological University", place: "Karnataka, India", when: "2016", wes: true, logo: "assets/img/logos/vtu.png" }
 ];
 
 /* Certifications: paste the credential link into "url" to make the card clickable. */
@@ -92,13 +94,17 @@ window.CERTIFICATIONS = [
   { title: "Educational Credential Assessment (ECA)", org: "World Education Services (WES)", mark: "WES", color: "#118D57", url: "https://badges.wes.org/Evidence?i=59d228dc-879f-4a75-a5c8-8918b73668f0&type=ca" }
 ];
 
+/* Three groups at a time, turning every 5 seconds; order them in sets of three. The tallest card sets the height. */
 window.SKILLS = [
-  { group: "Languages and data", items: ["Python", "SQL", "R", "SAS", "TypeScript", "DAX", "Power Query (M)", "MATLAB"] },
-  { group: "Machine learning", items: ["scikit-learn", "XGBoost", "TensorFlow / Keras", "CNNs and ensembles", "Transfer learning (YAMNet, Xception)", "Time series (ARIMA)", "Regression and hypothesis testing", "Clustering", "Feature selection", "Class-imbalance handling", "Held-out evaluation"] },
-  { group: "Generative AI", items: ["Gemini 2.5 Flash", "OpenAI GPT-4o", "LangChain", "RAG", "Embeddings and chunking strategy", "Vector stores (AstraDB)", "Prompt engineering and grounding", "Structured output (Pydantic, JSON schema)", "Multimodal LLMs (audio + sensor context)", "Hallucination controls and human-in-the-loop review", "Hugging Face (FinBERT)", "Local LLMs (Ollama)", "LLM cost optimization"] },
-  { group: "Cloud and engineering", items: ["Azure ML", "Azure Databricks", "Databricks SQL Warehouse", "Delta Lake", "PySpark", "Azure Synapse", "Azure Functions", "Azure Blob Storage", "Azure Custom Vision", "Cosmos DB (MongoDB API)", "MongoDB", "PostgreSQL", "FastAPI", "Next.js", "Microsoft Graph API", "Docker", "Git", "CI/CD", "pytest"] },
-  { group: "BI and geospatial", items: ["Power BI", "Power BI Service and gateways", "Power Query custom connectors", "Dataverse", "Matplotlib", "Seaborn", "Plotly", "Streamlit", "GeoPandas", "Shapely", "GDAL", "GeoJSON", "QGIS", "OpenStreetMap (osmnx)", "Folium maps", "Spatial indexing (2dsphere)"] },
-  { group: "System design", items: ["REST API design and model serving", "Asynchronous background jobs", "Caching and idempotent reprocessing", "Rate limiting, retries and exponential backoff", "Event- and schedule-driven processing", "Resumable, checkpointed batch pipelines", "Data contracts and schema validation", "Monitoring, logging and audit trails", "Cost-aware architecture (auto-suspend, consumption plans)", "Network isolation and least-privilege access (VNet, OAuth2)"] }
+  { group: "Generative AI and RAG", items: ["RAG", "LangChain", "LlamaIndex", "Gemini 2.5 Flash", "OpenAI GPT-4o", "Claude API", "Qdrant", "Pinecone", "AstraDB", "LlamaParse", "Embeddings", "Chunking strategy", "Prompt engineering", "Structured output (Pydantic)", "Multimodal LLMs", "RAG evaluation (DeepEval)", "Hugging Face", "Ollama"] },
+  { group: "Agentic AI", items: ["LangGraph", "ReAct agents", "Tool calling", "Text-to-SQL", "State graphs", "Conversation memory", "Semantic views", "Human-in-the-loop review", "Grounding and citations", "Prompt injection defence", "Agent audit logging"] },
+  { group: "Machine learning", items: ["scikit-learn", "TensorFlow / Keras", "PyTorch", "XGBoost", "CNNs", "Ensembles", "Transfer learning (YAMNet, Xception)", "Time series (ARIMA)", "Regression", "Hypothesis testing", "Clustering", "Feature selection", "Class imbalance", "Model evaluation"] },
+  { group: "Azure and Databricks", items: ["Azure ML", "Azure Databricks", "Databricks SQL Warehouse", "Delta Lake", "PySpark", "Azure Synapse", "Azure Functions", "Azure Blob Storage", "Azure Custom Vision", "Cosmos DB (MongoDB API)"] },
+  { group: "AWS and DevOps", items: ["AWS EC2", "Amazon ECR", "Amazon S3", "CloudFormation", "Systems Manager", "Secrets Manager", "IAM with OIDC", "Docker", "Docker Compose", "GitHub Actions", "CI/CD", "Git", "pytest"] },
+  { group: "System design", items: ["REST API design", "Model serving", "Asynchronous jobs", "Event-driven processing", "Idempotent pipelines", "Checkpointing", "Caching", "Rate limiting", "Retries and backoff", "Data contracts", "Monitoring and logging", "Rollback", "Cost-aware design", "VNet isolation", "Least privilege", "OAuth2"] },
+  { group: "Databases and applications", items: ["PostgreSQL", "SQL Server", "MySQL", "MongoDB", "Medallion architecture", "ETL pipelines", "FastAPI", "Next.js", "Streamlit", "Microsoft Graph API"] },
+  { group: "BI and geospatial", items: ["Power BI", "Power BI Service", "Custom connectors", "Dataverse", "Matplotlib", "Seaborn", "Plotly", "GeoPandas", "Shapely", "GDAL", "GeoJSON", "QGIS", "OpenStreetMap (osmnx)", "Folium", "Spatial indexing"] },
+  { group: "Languages", items: ["Python", "SQL", "R", "SAS", "TypeScript", "DAX", "Power Query (M)", "MATLAB"] }
 ];
 
 /* kind: "production" (professional work), "personal", "academic" (older projects, listed under Other ML projects) */
@@ -106,13 +112,12 @@ window.PROJECTS = [
   /* ---------------- Professional work ---------------- */
   {
     id: "noise-event-classifier", deployed: true,
-    title: "Noise event classification: from CNN ensemble to Gemini service",
+    title: "Comprehensive Sound Survey (CSS) Classifier",
     kind: "production", org: "",
     domains: ["genai"],
-    tags: ["Deep learning", "CNN", "Generative AI", "Gemini", "Audio", "Class imbalance", "FastAPI", "Next.js", "Azure"],
-    featured: true,
-    summary: "Removed hundreds of analyst hours per survey by automatically labelling birds, traffic, wind and people in long noise recordings from oil and gas facilities.",
-    problem: "Noise surveys decide whether a facility, usually oil and gas, meets regulatory limits. Recordings pick up everything: traffic, birds, wind, rain, people. Analysts listened by hand to remove those sources, which took hundreds of hours per survey cycle and gave different answers depending on who listened.",
+    tags: ["Deep learning", "Multimodal LLM", "Audio classification", "CNN ensemble", "Transfer learning", "Class imbalance", "Signal processing", "Prompt engineering", "Full-stack ML"],
+    summary: "Audio classification for noise compliance surveys: a CNN ensemble, then a Gemini 2.5 Flash multimodal service, that detects traffic, wildlife, weather and human activity in long field recordings and removes hundreds of analyst hours per survey cycle.",
+    problem: "Oil and gas facilities must show that their noise stays within regulatory limits. Each survey records days to weeks of continuous audio, and every event that is not the facility, such as traffic, wildlife, wind, rain or voices, has to be excluded before ambient sound levels (LAeq) can be reported. Manual review took hundreds of analyst hours per survey cycle and varied between analysts, which put cost, turnaround and regulatory defensibility at risk.",
     built: [
       "Assembled 84,252 labelled five-second clips across 5 classes from in-house studies and public sets (ESC-50, FSD50K and others), with a roughly 7:1 class imbalance.",
       "Tried YAMNet transfer learning (below the 80% bar) and a single CNN on log-Mel spectrograms (about 20% test accuracy; it collapsed onto the majority class).",
@@ -125,7 +130,7 @@ window.PROJECTS = [
       "Label vocabulary grew from 5 classes to 258 controlled labels, with deterministic, auditable output."
     ],
     impact: "Cut manual event-review effort by about 95% and made per-project review viable across a 100+ project portfolio without adding analysts.",
-    stack: ["TensorFlow/Keras", "librosa", "Gemini 2.5 Flash", "Pydantic", "FastAPI", "Next.js", "Azure Blob Storage"],
+    stack: ["Python", "TensorFlow/Keras", "YAMNet", "librosa", "Gemini 2.5 Flash", "Pydantic", "FastAPI", "Next.js", "TypeScript", "Azure Blob Storage"],
     flow: `flowchart LR
   A[Field recordings] --> B[Log-Mel spectrograms]
   B --> C1[YAMNet: below 80% bar]
@@ -156,7 +161,7 @@ window.PROJECTS = [
   Q --> X[Marker CSV export]
   X --> R[Report engine]`,
     talking: "The value was not the accuracy number. A compliance determination stopped depending on which analyst happened to listen to the recording.",
-    note: "Client data and code are confidential. Diagram and figures come from internal technical documentation.",
+    hideSource: true,
     slots: ["Screenshot of the analyst review screen with sample data or blurred labels", "Confusion matrix of the 10-model ensemble"]
   },
   {
@@ -165,7 +170,6 @@ window.PROJECTS = [
     kind: "production", org: "",
     domains: ["genai"],
     tags: ["Generative AI", "RAG", "LangChain", "OpenAI", "Vector search", "Web scraping", "Streamlit"],
-    featured: true,
     summary: "Made Alberta Utilities Commission noise precedent searchable in plain English, with every answer cited to a proceeding.",
     problem: "Every noise impact assessment needs regulatory precedent. Getting it meant emailing the Alberta Utilities Commission and waiting, often several days, for a manual search. The AUC has no semantic search over its own filings.",
     built: [
@@ -218,7 +222,6 @@ window.PROJECTS = [
     kind: "production", org: "",
     domains: ["dataeng"],
     tags: ["Data engineering", "ETL", "LLM", "Pydantic", "MongoDB", "Geospatial", "Data quality"],
-    featured: true,
     summary: "Turned fifteen years of free-text oil and gas field surveys into one canonical, linked record per physical asset.",
     problem: "Fifteen years of facility surveys sat in mobile survey apps and spreadsheets as loose, per-visit records. Comparing equipment across facilities, modelling sound power and training classifiers all need one de-duplicated record per asset, linked to its evidence.",
     built: [
@@ -278,7 +281,6 @@ window.PROJECTS = [
     kind: "production", org: "",
     domains: ["stats"],
     tags: ["Python", "Automation", "Time series", "Regulatory analytics", "Data visualization"],
-    featured: true,
     summary: "Turned one analyst day of Excel work per monitoring site into a 5-minute parameterized run for road and rail noise programs.",
     problem: "Alberta municipal and provincial clients run multi-year road and rail noise programs. Each site meant percentiles, hourly pivots, event exclusions and charts built by hand in Excel, about one analyst working day per site, with results that differed by analyst.",
     built: [
@@ -327,7 +329,6 @@ window.PROJECTS = [
     kind: "production", org: "",
     domains: ["stats"],
     tags: ["Geospatial", "Generative AI", "Audio", "Folium maps", "Data engineering", "Field research"],
-    featured: false,
     summary: "Mapped festival noise block by block from a bicycle and found concerts in a week of raw audio without anyone listening to it.",
     problem: "How loud is the Stampede for downtown residents, where is it loudest, and can concerts and fireworks be picked out of days of continuous audio automatically? This was applied research outside the firm's usual industrial setting.",
     built: [
@@ -360,7 +361,6 @@ window.PROJECTS = [
     kind: "production", org: "",
     domains: ["stats"],
     tags: ["Statistics", "Regression", "Hypothesis testing", "ANOVA", "Data engineering", "Stakeholder communication"],
-    featured: false,
     summary: "Explained 205 resident complaints at a pipeline pump station in central Alberta, and turned the regression into pump scheduling rules.",
     problem: "Two nearby residences filed 205 complaints in 545 days. The operator needed evidence on which pumps mattered, whether weather changed loudness, and what operating changes would help without stopping production.",
     built: [
@@ -395,7 +395,6 @@ window.PROJECTS = [
     kind: "production", org: "",
     domains: ["stats"],
     tags: ["Data engineering", "Feature selection", "Physics-based modelling", "TypeScript", "Lasso"],
-    featured: false,
     summary: "Recovered 13,863 measurements from a software-locked instrument format and rebuilt the sound pressure to sound power calculation as one typed function.",
     problem: "More than 18,000 equipment measurements from 300+ projects sat in a vendor's proprietary format across three 8 TB drives. The vendor software exports one project at a time, so none of it was queryable or usable for modelling.",
     built: [
@@ -428,7 +427,6 @@ window.PROJECTS = [
     kind: "production", org: "",
     domains: ["stats"],
     tags: ["Signal processing", "Optimization", "Geospatial", "Audio", "Least squares"],
-    featured: false,
     summary: "Located where a sound came from using three or more unsynchronized meters placed hundreds of metres apart.",
     problem: "Classification says what a sound is. Regulators and complainants then ask where it came from: the compressor to the north or the highway to the east? A single meter cannot answer that.",
     built: [
@@ -462,7 +460,6 @@ window.PROJECTS = [
     kind: "production", org: "",
     domains: ["stats"],
     tags: ["API integration", "Geospatial", "Regulatory analytics", "QGIS", "GeoJSON"],
-    featured: false,
     summary: "Encoded the Alberta Energy Regulator's 'heavily travelled road' rule into an on-demand traffic data pull for any road segment.",
     problem: "Under AER Directive 038, a road averaging at least 10 vehicles per hour at night changes which noise criteria apply. Published traffic tables are often missing for rural energy sites, and physical counts are slow and costly.",
     built: [
@@ -493,7 +490,6 @@ window.PROJECTS = [
     kind: "production", org: "",
     domains: ["dataeng"],
     tags: ["Geospatial", "Azure Functions", "Serverless", "ETL", "MongoDB", "GeoPandas"],
-    featured: false,
     summary: "Joined two government land datasets into a per-parcel agricultural suitability verdict with its soil evidence, on a schedule.",
     problem: "After Alberta paused approvals of large renewables on high-quality farmland, developers needed a defensible per-parcel answer on land quality. The rating and the soil evidence lived in two government datasets nobody had joined.",
     built: [
@@ -537,7 +533,6 @@ window.PROJECTS = [
     kind: "production", org: "",
     domains: ["genai"],
     tags: ["Computer vision", "Geospatial", "OpenStreetMap", "Azure", "Data engineering"],
-    featured: false,
     summary: "Two independent methods, map data and imagery detection, cross-check each other so no nearby residence is missed in a noise assessment.",
     problem: "Almost every assessment starts with an inventory of residences near a facility. A missed one is a missed regulatory receptor. Building that inventory by hand does not scale to hundreds of sites a year.",
     built: [
@@ -635,7 +630,6 @@ window.PROJECTS = [
     kind: "production", org: "",
     domains: ["databricks"],
     tags: ["Power BI", "DAX", "Power Query", "Databricks", "OAuth2", "ETL", "BI"],
-    featured: true,
     summary: "One live view of revenue, work in progress, receivables and budget across a Canadian and an Australian entity, replacing a manual four-system reconciliation.",
     problem: "Before each leadership meeting, staff pulled exports from four systems (the project platform's MongoDB, Xero for two entities, Dynamics CRM and SharePoint workbooks) and reconciled them by hand.",
     built: [
@@ -681,12 +675,112 @@ window.PROJECTS = [
 
   /* ---------------- Personal projects (private code) ---------------- */
   {
+    id: "medrag-clinical-guidelines", deployed: true,
+    title: "MedRAG: clinical guideline answers with evidence",
+    kind: "personal", org: "Personal project",
+    domains: ["genai", "healthcare"],
+    tags: ["RAG", "Vector search", "LLM evaluation", "Prompt engineering", "AWS", "CI/CD", "Infrastructure as code", "API design"],
+    hideSource: true,
+    summary: "A retrieval-augmented generation (RAG) application that answers clinical questions from WHO guidelines and PubMed research articles, with a citation behind every answer.",
+    problem: "Clinical guidelines are long, revised often and spread across publishers. The WHO hypertension guideline alone runs to 61 pages, and the recommendation that matters can be a single sentence. Keyword search misses clinical meaning, and a general-purpose LLM answers fluently with no traceable source. Healthcare teams need fast answers they can verify against published evidence before relying on them.",
+    built: [
+      "Ingestion pipeline: LlamaParse converts WHO guideline PDFs to Markdown with tables and headings intact, and a PubMed reader adds research articles. Every document carries metadata for publisher, specialty and evidence type.",
+      "Vector index: 1,024-token chunks embedded with BGE (bge-small-en-v1.5, 384 dimensions) and stored in Qdrant for cosine similarity search.",
+      "Grounded generation: GPT-4o mini at temperature 0.1 answers only from the top 8 retrieved chunks. Citations, evidence and disclaimer are attached in code through a typed Pydantic response, so the model cannot invent a source.",
+      "Modular architecture: a domain-agnostic RAG core with a clinical plugin, served through FastAPI, a Streamlit interface and a command line tool.",
+      "LLM evaluation: a DeepEval harness that scores groundedness, answer relevance and context relevance against a golden dataset.",
+      "Cloud deployment: AWS infrastructure as code in CloudFormation (EC2, ECR, S3, Secrets Manager, Systems Manager) and GitHub Actions CI/CD with OIDC authentication, immutable image digests, health checks and automatic rollback."
+    ],
+    results: [
+      "Retrieval benchmark of 13 questions, one per WHO recommendation: 12 found in the top 8 chunks, 11 in the top 3. Tested chunk sizes from 256 to 1,024 tokens in dense and hybrid search before settling on 1,024.",
+      "Resolved two failed releases at the root cause: an IAM trust policy that did not match GitHub's OIDC subject format, and a missing production configuration file. The next release passed its health check in about 4 minutes."
+    ],
+    stack: ["Python", "LlamaIndex", "LlamaParse", "Qdrant", "FastEmbed (BGE)", "OpenAI GPT-4o mini", "Pydantic", "FastAPI", "Streamlit", "DeepEval", "Docker Compose", "nginx", "AWS (EC2, ECR, S3, Systems Manager)", "CloudFormation", "GitHub Actions"],
+    flow: `flowchart LR
+  A[WHO guideline PDFs] --> B[LlamaParse to Markdown]
+  P[PubMed articles] --> M[Metadata tagging]
+  B --> M
+  M --> C[Chunk + BGE embeddings]
+  C --> D[(Qdrant)]
+  Q[Clinical question] --> E[Top 8 similarity search]
+  D --> E
+  E --> F[GPT-4o mini, context only]
+  F --> G[Citations attached in code]
+  G --> H[Cited answer]`,
+    arch: `flowchart LR
+  subgraph Release[Release pipeline]
+    GH[GitHub Actions: tests and build] -- OIDC role --> ECR[(ECR image by digest)]
+    ECR -- Systems Manager --> DEP[Deploy script]
+    DEP --> HC{Healthy?}
+    HC -- no --> RB[Restore previous release]
+  end
+  subgraph Host[EC2 host, Docker Compose]
+    NG[nginx] --> UI[Streamlit app]
+    UI --> API[FastAPI service]
+    API --> CORE[RAG core + clinical plugin]
+    CORE <--> Q[(Qdrant)]
+  end
+  HC -- yes --> NG
+  U[User] --> NG
+  CORE --> LLM[OpenAI API]`,
+    talking: "The model writes the answer; the system shows the evidence it was given. The same pattern fits any field where people act on long, authoritative documents, including regulatory filings.",
+    slots: ["Screenshot of an answer with its sources and evidence", "Screenshot of a green release run"]
+  },
+  {
+    id: "cold-chain-logistics-assistant", deployed: true,
+    title: "Cold Chain Logistics AI Assistant",
+    kind: "personal", org: "Personal project",
+    domains: ["genai"],
+    tags: ["Agentic AI", "LangGraph", "Text-to-SQL", "RAG", "Tool calling", "Database security", "AWS", "CI/CD"],
+    hideSource: true,
+    summary: "An agentic AI assistant that answers refrigerated freight questions in plain English by chaining Text-to-SQL, retrieval over operating procedures and live weather data.",
+    problem: "Temperature excursions spoil perishable freight, and the information needed to respond is scattered. Fleet telemetry sits in legacy SQL Server databases with no API, reporting is limited to static dashboards, and corrective actions are buried in standard operating procedures (SOPs). Each new question waits on an engineer to write SQL and a dispatcher to look up the rule, which delays the response and raises the risk of cargo loss and missed compliance steps.",
+    built: [
+      "Agent orchestration: a LangGraph state graph running a ReAct loop (reason, call a tool, observe, repeat) with tool calling and checkpointed conversation memory.",
+      "Text-to-SQL: the LLM writes T-SQL against a semantic view that maps cryptic legacy columns to readable names. SQL errors return to the agent, so it corrects its own query.",
+      "RAG over SOPs: BGE-M3 embeddings (1,024 dimensions) in a Pinecone serverless index, fed by an incremental pipeline for Markdown, text, PDF, CSV and Excel with hash-based change detection and deletion sync.",
+      "Database security: a least-privilege SQL login that can read one view and is explicitly denied the raw tables, so prompt injection cannot change or delete fleet data.",
+      "Observability: every reasoning step and tool call is written to a SQL audit log, and the Streamlit console shows the generated SQL and raw tool output.",
+      "Cloud deployment: two AWS EC2 nodes isolated by security groups, SQL Server in Docker with a persistent volume, Streamlit under systemd, and controlled releases through GitHub Actions."
+    ],
+    results: [
+      "Asked about loads near Los Angeles, the agent chained all three tools on its own: it found cargo at −8.3 °C in warm weather, identified over-cooling as the likely fault and returned the corrective action with an SOP citation.",
+      "Profiling 32,065 telemetry records against the SOP thresholds showed that 48% would trigger a manager escalation, which flagged alert fatigue as a risk and threshold calibration as the first step before rollout."
+    ],
+    stack: ["Python", "LangGraph", "LangChain", "DeepSeek", "SQL Server 2022", "Pinecone", "BGE-M3 (Hugging Face)", "SQLAlchemy", "Streamlit", "Docker", "AWS EC2", "systemd", "GitHub Actions"],
+    flow: `flowchart LR
+  Q[Dispatcher question] --> R{LangGraph ReAct agent}
+  R -- telemetry --> S[Text-to-SQL]
+  R -- procedure --> P[RAG over SOPs]
+  R -- conditions --> W[Weather API]
+  S --> R
+  P --> R
+  W --> R
+  R -- enough evidence --> A[Cited answer and action]`,
+    arch: `flowchart LR
+  U[Dispatcher] --> UI
+  subgraph App[App node, EC2]
+    UI[Streamlit console] --> AG[LangGraph agent]
+  end
+  subgraph Data[Data node, EC2, not public]
+    V[Semantic view, read-only login] --> DB[(SQL Server: fleet telemetry)]
+    AU[(Audit table)]
+  end
+  AG -- Text-to-SQL --> V
+  AG -- retrieval --> PC[(Pinecone: procedures)]
+  AG -- REST --> WX[Weather API]
+  UI -- every step --> AU
+  SOP[SOP documents] -- incremental sync --> PC`,
+    talking: "Guardrails belong in the database, not the prompt. A permission denied by SQL Server holds no matter what the LLM is persuaded to write.",
+    slots: ["Screenshot of the console with tool traces expanded"]
+  },
+
+  {
     id: "crypto-research-platform",
     title: "Crypto market data platform and strategy research",
     kind: "personal", org: "Personal project",
     domains: ["personal"],
     tags: ["Data engineering", "PostgreSQL", "MongoDB", "Backtesting", "FinBERT", "LLM", "Time series", "Research integrity"],
-    featured: true,
     summary: "Built a 45-table market data platform with walk-forward-safe reads, then tested three families of trading edge and documented why each failed.",
     problem: "Can a solo operator with retail costs find a durable trading edge in liquid crypto markets? Answering honestly needs clean, leak-free data first.",
     built: [
@@ -720,7 +814,6 @@ window.PROJECTS = [
     kind: "academic", org: "Langara College capstone (team of 3)",
     domains: ["healthcare"], area: "Medical imaging",
     tags: ["Deep learning", "CNN", "Computer vision", "Transfer learning", "Xception", "Image preprocessing", "Ensembles"],
-    featured: true,
     summary: "Classified dermatoscopic images into 7 and 8 skin lesion categories with a 10-model CNN ensemble and Xception transfer learning.",
     problem: "Classify dermatoscopic skin lesion images from two ISIC challenge datasets (one with 10,015 images in 7 classes, one with 8 classes) into their diagnostic categories.",
     built: [
@@ -750,7 +843,6 @@ window.PROJECTS = [
     kind: "academic", org: "Langara College",
     domains: ["healthcare"], area: "Clinical statistics",
     tags: ["Statistics", "R", "Missing data", "MICE", "Regression", "LDA", "KNN"],
-    featured: false,
     summary: "Compared plasma exchange therapy with ministry guidelines using 165 Vietnamese patient records with 195 variables and heavy missingness.",
     problem: "Did plasma exchange (PEX) change outcomes for acute pancreatitis patients? The data was small, high-dimensional, inaccurate in places and recorded in Vietnamese.",
     built: [
@@ -778,7 +870,6 @@ window.PROJECTS = [
     kind: "academic", org: "DrivenData competition",
     domains: ["healthcare"], area: "Public health",
     tags: ["Classification", "SMOTE", "Feature selection", "Hyperparameter tuning", "Public health"],
-    featured: false,
     summary: "Predicted whether people received H1N1 and seasonal flu vaccines from their background, opinions and health behaviours.",
     problem: "DrivenData's Flu Shot Learning challenge: two binary targets (H1N1 and seasonal vaccine) from survey responses.",
     built: [
@@ -803,7 +894,6 @@ window.PROJECTS = [
     kind: "academic", org: "Langara College",
     domains: ["healthcare"], area: "Public health BI",
     tags: ["Power BI", "Dashboards", "Public health", "Data visualization"],
-    featured: false,
     summary: "Province-level COVID-19 dashboard (21,760 observations, 38 variables) with recommendations for health policy makers.",
     problem: "Where did COVID-19 hit Indonesia hardest, and what should the ministry of health prioritize?",
     built: [
@@ -829,7 +919,6 @@ window.PROJECTS = [
     kind: "academic", org: "Langara College (group project)",
     domains: ["healthcare"], area: "Environmental health",
     tags: ["SAS", "SQL", "Statistics", "Air quality", "Data quality"],
-    featured: false,
     summary: "PM2.5 trends before and after the COVID-19 lockdown, with a reconstructed air quality index and wellbeing recommendations for residents.",
     problem: "How did PM2.5 change month to month and year to year in Ho Chi Minh City, and what should residents do about it?",
     built: [
@@ -857,7 +946,6 @@ window.PROJECTS = [
     kind: "production", org: "Rubixe, client engagement",
     domains: ["other"], area: "Time series",
     tags: ["Time series", "ARIMA", "Classification", "SMOTE", "SQL", "Feature engineering"],
-    featured: false,
     summary: "Four ML problems on 46,000+ IT incident tickets: forecast volume, flag high-priority tickets, auto-tag tickets and predict change requests.",
     problem: "A mid-size IT company handling 22–25k incident tickets wanted ML to improve ITIL processes beyond what its mature manual processes could.",
     built: [
@@ -887,7 +975,6 @@ window.PROJECTS = [
     kind: "academic", org: "Self-directed",
     domains: ["other"], area: "BI and SQL",
     tags: ["SQL", "Power BI", "Dashboards", "Revenue analytics"],
-    featured: false,
     summary: "Answered three business questions on hotel revenue growth, parking demand and seasonality in average daily rate.",
     problem: "Is revenue growing year on year for both hotel types, does the hotel need more parking, and how does the average daily rate move with the season?",
     built: [
@@ -913,7 +1000,6 @@ window.PROJECTS = [
     kind: "academic", org: "Langara College",
     domains: ["other"], area: "Statistics",
     tags: ["Statistics", "Non-parametric tests", "Factor analysis", "Survey analytics", "People analytics"],
-    featured: false,
     summary: "Compared two census years and identified the leadership style linked to employees who strive for innovation.",
     problem: "What drives employee satisfaction, pressure and wellbeing across the Australian Public Service, and which leadership styles support creativity?",
     built: [
@@ -940,7 +1026,6 @@ window.PROJECTS = [
     kind: "academic", org: "Langara College",
     domains: ["other"], area: "Clustering",
     tags: ["Clustering", "Unsupervised learning", "R", "K-means", "Hierarchical clustering"],
-    featured: false,
     summary: "Grouped countries to support World Bank decisions, comparing PAM, k-means and hierarchical clustering on silhouette and Calinski-Harabasz scores.",
     problem: "Which countries share economic characteristics, and which clustering method gives reliable groups?",
     built: [
@@ -969,7 +1054,6 @@ window.PROJECTS = [
     kind: "academic", org: "Self-directed",
     domains: ["other"], area: "Finance",
     tags: ["Finance", "DCF", "WACC", "Technical indicators", "APIs"],
-    featured: false,
     summary: "A dynamic discounted cash flow model that forecasts five years of statements and signals buy or sell against the current price.",
     problem: "Is a stock under- or over-valued today, based on its fundamentals?",
     built: [
@@ -994,7 +1078,6 @@ window.PROJECTS = [
     kind: "academic", org: "Self-directed",
     domains: ["other"], area: "Classification",
     tags: ["Classification", "Pipelines", "Model comparison", "Marketing analytics"],
-    featured: false,
     summary: "Predicted which customers subscribe to a term deposit after a phone campaign, comparing several classifiers in one pipeline.",
     problem: "Which customers will respond to a direct marketing campaign? (Bank marketing campaign data, 45,000+ rows in the full set.)",
     built: [
@@ -1018,7 +1101,6 @@ window.PROJECTS = [
     kind: "academic", org: "Kaggle dataset",
     domains: ["other"], area: "Regression",
     tags: ["Regression", "XGBoost", "Lasso", "Feature selection", "Hyperparameter tuning"],
-    featured: false,
     summary: "Predicted Ames house sale prices; Lasso-based feature selection and a tuned XGBoost regressor reached R² of 0.89.",
     problem: "Predict the sale price of each house in the Ames housing test set.",
     built: [
@@ -1042,7 +1124,6 @@ window.PROJECTS = [
     kind: "academic", org: "Kaggle dataset",
     domains: ["other"], area: "Regression",
     tags: ["Regression", "Ridge", "Time-based split", "Sports analytics"],
-    featured: false,
     summary: "Ridge regression on 76,000 ball-by-ball records, with a time-based split to avoid leakage; MAE of about 12 runs.",
     problem: "Predict a team's first-innings total from the state of the match.",
     built: [
@@ -1066,7 +1147,6 @@ window.PROJECTS = [
     kind: "academic", org: "Self-directed",
     domains: ["other"], area: "NLP and recommenders",
     tags: ["Recommender systems", "NLP", "Sentiment analysis", "Web scraping", "APIs"],
-    featured: false,
     summary: "Recommends movies similar to one a user likes and analyses the sentiment of its reviews, with newer releases scraped from the web.",
     problem: "Recommend similar movies and summarize what reviewers felt about a chosen one.",
     built: [
