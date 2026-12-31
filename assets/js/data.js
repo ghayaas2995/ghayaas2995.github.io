@@ -728,7 +728,7 @@ window.PROJECTS = [
   },
   {
     id: "cold-chain-logistics-assistant", deployed: true,
-    title: "Cold Chain Logistics AI Assistant",
+    title: "Logistics Operations Agent: Text-to-SQL and RAG for corrective action",
     kind: "personal", org: "Personal project",
     domains: ["genai"],
     tags: ["Agentic AI", "LangGraph", "Text-to-SQL", "RAG", "Tool calling", "Database security", "AWS", "CI/CD"],
